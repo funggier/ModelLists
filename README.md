@@ -47,6 +47,7 @@
 | [Model-STT-ONNX-PaxaPoopeyASR](https://github.com/funggier/Model-STT-ONNX-PaxaPoopeyASR) ([upstream](https://huggingface.co/paxalabs/paxa-poopeyasr-50m/tree/8663a4bceb31ca0c7993a786dd1ea7fbb418c220)) | 1.0.0 | th, en | CC-BY-SA-4.0 / review-required | prepared-local-gated | [Download](https://github.com/funggier/Model-STT-ONNX-PaxaPoopeyASR/releases/download/v1.0.0/Model-STT-ONNX-PaxaPoopeyASR-v1.0.0.onnxmodel) | 51.4 MB |
 | Model-STT-ONNX-TyphoonASRRealtimeINT8 ([upstream](https://huggingface.co/juti-ai/typhoon-asr-realtime-onnx/tree/787f2fc8dc9b1842f0e1d13f4d8ba38c8a220733)) | 0.1.0-candidate | th | CC-BY-4.0 / review-required | adapter-pending | not-published | — (137.8 MB inputs) |
 | Model-STT-ONNX-VISAIOpenSpeechFlashINT8 ([upstream](https://huggingface.co/ohmeet-com/visai-openspeech-offline-flash-onnx-int8/tree/fbadff1b28029baf4715a5f79da3aef180d83647)) | 0.1.0-candidate | th, en, zh | CC-BY-SA-4.0 / review-required | adapter-pending | not-published | — (427.6 MB inputs) |
+| [Model-STT-ONNX-VISAIOpenSpeechStreamingINT8](https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8) (Live Voice; Nori ≥0.47.30) ([upstream](https://huggingface.co/pythainlp/pythaiasr-visai-openspeech-streaming-flash-preview-onnx/tree/b35abbf0f09cd01d791ca58be16138ba3caad6d6)) | 1.0.0 | th, en, zh | CC-BY-SA-4.0 / commercial-allowed | prepared-local | [Download](https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8/releases/download/v1.0.0/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8-v1.0.0.onnxmodel) | 182.6 MB |
 
 ### TTS
 

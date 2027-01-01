@@ -185,6 +185,60 @@
       "publication_review": "Adapter pending; input assets verified, original CC BY-SA attribution/sharealike requirements; no installable model package."
     },
     {
+      "repository": "Model-STT-ONNX-VISAIOpenSpeechStreamingINT8",
+      "repository_path": "../Model-STT-ONNX-VISAIOpenSpeechStreamingINT8",
+      "public_repository_url": "https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8",
+      "repository_revision": "ca25907499351481603df31bd0250c56f6aeac5c",
+      "kind": "stt",
+      "provider": "LocalONNX",
+      "runtime": {
+        "provider": "localonnx",
+        "adapter": "visai-openspeech-ctc-stream-v1",
+        "model": "assets/encoder_chunk_c5.int8.onnx",
+        "frontend": "assets/frontend.fp32.onnx",
+        "spec": "assets/spec.json",
+        "tokenizer": "assets/tokenizer.model"
+      },
+      "package": {
+        "id": "visai-openspeech-streaming-int8",
+        "version": "1.0.0",
+        "kind": "stt",
+        "title": "VISAI OpenSpeech Streaming Flash (INT8, 400 ms)",
+        "languages": [
+          "th",
+          "en",
+          "zh"
+        ]
+      },
+      "upstream": "https://huggingface.co/pythainlp/pythaiasr-visai-openspeech-streaming-flash-preview-onnx/tree/b35abbf0f09cd01d791ca58be16138ba3caad6d6",
+      "rights": {
+        "spdx": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "VISAI OpenSpeech by VISAI AI; INT8 conversion by PyThaiNLP. Repackaged unchanged with license and notice.",
+        "source": "https://huggingface.co/pythainlp/pythaiasr-visai-openspeech-streaming-flash-preview-onnx/tree/b35abbf0f09cd01d791ca58be16138ba3caad6d6",
+        "review_status": "verified",
+        "usage": "commercial-allowed"
+      },
+      "review_note": "Public CC BY-SA 4.0 source and derivative exact pins verified. Data-only CTC streaming package; native Windows CPU verified actual Thai partial before end, RTF and resident reuse. Requires Nori v0.47.30 streaming adapter; no claim of universal perfect accuracy.",
+      "status": "prepared-local",
+      "installable": true,
+      "inference_tested": true,
+      "archive": {
+        "path": "../Model-STT-ONNX-VISAIOpenSpeechStreamingINT8/dist/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8-v1.0.0.onnxmodel",
+        "sha256": "7e404b2b8a60cab6b37c81a033d32d82d2e578e89412f39eef82dedeba6e05a9",
+        "size_bytes": 182642326,
+        "format": "nori.model-package",
+        "format_version": 1,
+        "payload_files": 6
+      },
+      "metadata_path": "../Model-STT-ONNX-VISAIOpenSpeechStreamingINT8/release.json",
+      "compatibility": "Nori v0.47.30 or newer; Live Voice, not whole-clip dictation.",
+      "public_release_url": "https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8/releases/tag/v1.0.0",
+      "public_asset_url": "https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8/releases/download/v1.0.0/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8-v1.0.0.onnxmodel",
+      "publication_status": "package-published",
+      "publication_review": "Verified public CC BY-SA 4.0 source and quantized derivative, exact pins and original attribution/license. Data-only model asset digest and size verified after publishing. Native CPU and real Chromium Thai Live Voice tested; requires Nori v0.47.30 or newer. Offline VISAI model remains adapter-pending."
+    },
+    {
       "repository": "Model-STT-Python-WhisperBase",
       "repository_path": "../Model-STT-Python-WhisperBase",
       "public_repository_url": null,
@@ -1008,7 +1062,7 @@
       "repository": "Model-TTS-Python-MakHamParadee",
       "repository_path": "../Model-TTS-Python-MakHamParadee",
       "public_repository_url": null,
-      "repository_revision": "c4d869f5e8572a186e737fe85815a8420b7cbc48",
+      "repository_revision": "2aa8a2fd1a8e7e37342239e326a9d61c8d599594",
       "kind": "tts",
       "provider": "LocalPython",
       "runtime": {

@@ -8,6 +8,14 @@
       "asset_url": "https://github.com/funggier/Model-STT-ONNX-PaxaPoopeyASR/releases/download/v1.0.0/Model-STT-ONNX-PaxaPoopeyASR-v1.0.0.onnxmodel",
       "review_note": "Public release verified, data-only package rights reviewed against exact CC BY-SA 4.0 model license/NOTICE and upstream permitted sharing. Attribution, change disclosure and ShareAlike apply. No executable/runtime; native Nori Thai and English tests passed. Unauthenticated download SHA-256 matches exact verified local asset.",
       "sha256": "f5d5ab63f2235eff24c15140737b82407e48b509e3c0be1499b8669796f5fba8"
+    },
+    "Model-STT-ONNX-VISAIOpenSpeechStreamingINT8": {
+      "repository_url": "https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8",
+      "status": "package-published",
+      "release_url": "https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8/releases/tag/v1.0.0",
+      "asset_url": "https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8/releases/download/v1.0.0/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8-v1.0.0.onnxmodel",
+      "review_note": "Verified public CC BY-SA 4.0 source and quantized derivative, exact pins and original attribution/license. Data-only model asset digest and size verified after publishing. Native CPU and real Chromium Thai Live Voice tested; requires Nori v0.47.30 or newer. Offline VISAI model remains adapter-pending.",
+      "sha256": "7e404b2b8a60cab6b37c81a033d32d82d2e578e89412f39eef82dedeba6e05a9"
     }
   },
   "hold_by_family": {

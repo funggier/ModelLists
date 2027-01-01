@@ -56,6 +56,21 @@ def catalog(verify_hash=False):
                 print("SHA256 OK:",name,flush=True)
             rights={**rel["rights"],"usage":rel.get("usage","review-required")}
             entry.update({"provider":"LocalPython","runtime":{"python":m["runtime"]["python"],"platform":m["runtime"]["platform"],"worker_protocol":m["engine"]["protocol"]},"package":m["package"],"upstream":rel["source"],"rights":rights,"review_note":rel.get("review_note"),"status":"prepared-local","archive":{"path":repo_path+"/dist/"+path.name,"sha256":rel["original_archive_sha256"],"size_bytes":rel["original_archive_size_bytes"],"format":m["format"],"format_version":m["format_version"],"payload_files":rel["payload_files"]},"metadata_path":repo_path+"/release.json"})
+        elif runtime=="ONNX" and name!="Model-STT-ONNX-PaxaPoopeyASR":
+            rel=read(r/"release.json")
+            path=r/"dist"/rel["release_filename"]
+            assert rel["provider"]=="LocalONNX" and path.suffix==".onnxmodel" and path.stat().st_size==rel["original_archive_size_bytes"]
+            with zipfile.ZipFile(path) as z:
+                assert z.namelist()[0]=="manifest.json"
+                m=json.loads(z.read("manifest.json"))
+                assert m["format"]=="nori.model-package" and m["format_version"]==1 and m["runtime"]["provider"]=="localonnx"
+                assert m["package"]["id"]==rel["package_id"] and m["package"]["version"]==rel["version"] and m["package"]["kind"]==kind
+                assert m["rights"]==rel["rights"] and m["files"]==rel["payload_manifest"] and len(m["files"])==rel["payload_files"]
+            if verify_hash:
+                assert sha(path)==rel["original_archive_sha256"],name
+                print("SHA256 OK:",name,flush=True)
+            entry.update({"provider":"LocalONNX","runtime":m["runtime"],"package":m["package"],"upstream":rel["source"],"rights":rel["rights"],"review_note":rel["review_note"],"status":"prepared-local","installable":True,"inference_tested":rel.get("inference_tested",False),"archive":{"path":repo_path+"/dist/"+path.name,"sha256":rel["original_archive_sha256"],"size_bytes":rel["original_archive_size_bytes"],"format":m["format"],"format_version":m["format_version"],"payload_files":rel["payload_files"]},"metadata_path":repo_path+"/release.json"})
+            if m["runtime"]["adapter"]=="visai-openspeech-ctc-stream-v1":entry["compatibility"]="Nori v0.47.30 or newer; Live Voice, not whole-clip dictation."
         else:
             assert name=="Model-STT-ONNX-PaxaPoopeyASR"
             literals={}
@@ -116,6 +131,7 @@ def md(c):
                 if e["public_repository_url"]:name=f'[{name}]({e["public_repository_url"]})'
                 publication=e["publication_status"]
                 if e["public_asset_url"]:publication=f'[Download]({e["public_asset_url"]})'
+                if e.get("compatibility"):name += " (Live Voice; Nori ≥0.47.30)"
                 lines.append(f'| {name} ([upstream]({e["upstream"]})) | {p["version"]} | {l} | {rights["spdx"]} / {rights["usage"]} | {e["status"]} | {publication} | {size} |')
     lines += ["","## Licensing and contribution","", "ใบอนุญาตนี้เป็นข้อมูลที่รายงานใน manifest ของโมเดลแต่ละตัว ไม่ใช่การรับรองสิทธิ์ทุกส่วนของแพ็กเกจ: อ่าน LICENSE/NOTICE และแหล่งข้อมูลของ repo นั้นก่อนใช้หรือเผยแพร่","Wayu Paxa Edge: noncommercial only (CC BY-NC 4.0); Supertonic: use-based restrictions (OpenRAIL-M); Kokoro: model Apache-2.0, bundled GPL notices and review hold. Paxa ASR: authorized original gated import, source rights reviewed against CC BY-SA 4.0 and attributed according to original NOTICE. The unchanged package manifest retains its historical review marker. No model weights are included in the catalog repository. Only actual verified public repositories and release assets are linked.","","## Nori release link","","ModelLists is the single central model-catalog entry point for Nori release notes: https://github.com/funggier/ModelLists. The catalog retains individual verified public links here. All other entries are reference metadata, not downloads.","","No model weights are stored in ModelLists and no automatic downloads occur. See [publications.json](publications.json) for public-source and asset review decisions. Local paths in models.json are evidence paths only, not links for public downloads. To add a model, prepare a sibling repository with pinned metadata and license evidence, then regenerate the catalog.","","## Refresh / verify","","Run from this directory with Python 3.11+:","","    python catalog.py --write","    python catalog.py --check --hash","","--write regenerates the README and JSON from sibling repo metadata; --check compares the exact catalog to that metadata and current repo commits; --hash additionally streams every available archive to compare its SHA-256. This does not run inference.",""]
     return "\n".join(lines)
