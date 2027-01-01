@@ -93,10 +93,10 @@
         "payload_files": 5
       },
       "metadata_path": "../Model-STT-ONNX-PaxaPoopeyASR/release.json",
-      "public_release_url": null,
-      "public_asset_url": null,
-      "publication_status": "source-published",
-      "publication_review": "Data-only package rights reviewed against exact CC BY-SA 4.0 model license/NOTICE and upstream permitted sharing. No bundled executable/runtime or unlicensed worker. Publication source verified; asset not yet published."
+      "public_release_url": "https://github.com/funggier/Model-STT-ONNX-PaxaPoopeyASR/releases/tag/v1.0.0",
+      "public_asset_url": "https://github.com/funggier/Model-STT-ONNX-PaxaPoopeyASR/releases/download/v1.0.0/Model-STT-ONNX-PaxaPoopeyASR-v1.0.0.onnxmodel",
+      "publication_status": "package-published",
+      "publication_review": "Public release verified, data-only package rights reviewed against exact CC BY-SA 4.0 model license/NOTICE and upstream permitted sharing. Attribution, change disclosure and ShareAlike apply. No executable/runtime; native Nori Thai and English tests passed. Unauthenticated download SHA-256 matches exact verified local asset."
     },
     {
       "repository": "Model-STT-ONNX-TyphoonASRRealtimeINT8",

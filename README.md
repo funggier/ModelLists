@@ -44,7 +44,7 @@
 | Model | Version | Languages | License / Usage | Status | Publication | Archive size |
 | --- | --- | --- | --- | --- | --- | --- |
 | Model-STT-ONNX-PathummaFastConformerRNNTINT8 ([upstream](https://huggingface.co/chanasia/Pathumma-stt-th-fastconformer-rnnt-large-int8/tree/6efbcc3d355a3e1b5170ddcce8843382d51a2ca2)) | 0.1.0-candidate | th | CC-BY-4.0 / review-required | adapter-pending | not-published | — (198.7 MB inputs) |
-| [Model-STT-ONNX-PaxaPoopeyASR](https://github.com/funggier/Model-STT-ONNX-PaxaPoopeyASR) ([upstream](https://huggingface.co/paxalabs/paxa-poopeyasr-50m/tree/8663a4bceb31ca0c7993a786dd1ea7fbb418c220)) | 1.0.0 | th, en | CC-BY-SA-4.0 / review-required | prepared-local-gated | source-published | 51.4 MB |
+| [Model-STT-ONNX-PaxaPoopeyASR](https://github.com/funggier/Model-STT-ONNX-PaxaPoopeyASR) ([upstream](https://huggingface.co/paxalabs/paxa-poopeyasr-50m/tree/8663a4bceb31ca0c7993a786dd1ea7fbb418c220)) | 1.0.0 | th, en | CC-BY-SA-4.0 / review-required | prepared-local-gated | [Download](https://github.com/funggier/Model-STT-ONNX-PaxaPoopeyASR/releases/download/v1.0.0/Model-STT-ONNX-PaxaPoopeyASR-v1.0.0.onnxmodel) | 51.4 MB |
 | Model-STT-ONNX-TyphoonASRRealtimeINT8 ([upstream](https://huggingface.co/juti-ai/typhoon-asr-realtime-onnx/tree/787f2fc8dc9b1842f0e1d13f4d8ba38c8a220733)) | 0.1.0-candidate | th | CC-BY-4.0 / review-required | adapter-pending | not-published | — (137.8 MB inputs) |
 | Model-STT-ONNX-VISAIOpenSpeechFlashINT8 ([upstream](https://huggingface.co/ohmeet-com/visai-openspeech-offline-flash-onnx-int8/tree/fbadff1b28029baf4715a5f79da3aef180d83647)) | 0.1.0-candidate | th, en, zh | CC-BY-SA-4.0 / review-required | adapter-pending | not-published | — (427.6 MB inputs) |
 
