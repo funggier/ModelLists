@@ -17,7 +17,7 @@
       "status": "package-published",
       "release_url": "https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8/releases/tag/v1.0.0",
       "asset_url": "https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8/releases/download/v1.0.0/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8-v1.0.0.onnxmodel",
-      "review_note": "Verified public CC BY-SA 4.0 source and quantized derivative, exact pins and original attribution/license. Data-only model asset digest and size verified after publishing. Native CPU and real Chromium Thai Live Voice tested; requires Nori v0.47.30 or newer. Offline VISAI model remains adapter-pending.",
+      "review_note": "Verified public CC BY-SA 4.0 source and quantized derivative, exact pins and original attribution/license. Data-only model asset digest and size verified after publishing. Native CPU and real Chromium Thai Live Voice tested; requires Nori v0.47.30 or newer. Separate offline Flash CTC model is published for Nori v0.47.31 or newer.",
       "sha256": "7e404b2b8a60cab6b37c81a033d32d82d2e578e89412f39eef82dedeba6e05a9",
       "inference_tested": true,
       "qualification": "Actual native CPU and Chromium Thai Live Voice; exact public archive SHA verified.",
@@ -154,6 +154,42 @@
       "inference_tested": true,
       "qualification": "Nori v0.47.30 actual install, English and Thai CPU transcribe (24.71 / 14.64 s), uninstall. Exact commit 5b80cbc6ec085e5c34e8bac44a5d75093d50bea8; CI 53148630471 PASS; downloaded builder ZIP verified.",
       "compatibility": "Nori v0.47.30 or newer."
+    },
+    "Model-STT-ONNX-PathummaFastConformerRNNTINT8": {
+      "repository_url": "https://github.com/funggier/Model-STT-ONNX-PathummaFastConformerRNNTINT8",
+      "status": "package-published",
+      "release_url": "https://github.com/funggier/Model-STT-ONNX-PathummaFastConformerRNNTINT8/releases/tag/v1.0.0",
+      "asset_url": "https://github.com/funggier/Model-STT-ONNX-PathummaFastConformerRNNTINT8/releases/download/v1.0.0/Model-STT-ONNX-PathummaFastConformerRNNTINT8-v1.0.0.onnxmodel",
+      "sha256": "99113c9c1022b4f339aacee0b521241af359530e7ed34a7926e3bbaa3e8b7fa3",
+      "size_bytes": 198743874,
+      "review_note": "CC BY 4.0; data-only native ONNX package; exact upstream source, attribution and license evidence preserved. Direct package publicly published and downloaded again to confirm exact SHA-256. Offline whole-utterance dictation only.",
+      "inference_tested": true,
+      "qualification": "Exact Nori v0.47.31 actual native CPU Thai dictation on 2.05 s sample (113 ms inference); worker reuse, unload and uninstall verified. Exact repo commit d20019da281c24c411961c57a9c978fd41709b03; CI 53155753194 PASS; release asset independently downloaded and SHA-256 verified.",
+      "compatibility": "Nori v0.47.31 or newer; offline whole-utterance dictation only."
+    },
+    "Model-STT-ONNX-VISAIOpenSpeechFlashINT8": {
+      "repository_url": "https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechFlashINT8",
+      "status": "package-published",
+      "release_url": "https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechFlashINT8/releases/tag/v1.0.0",
+      "asset_url": "https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechFlashINT8/releases/download/v1.0.0/Model-STT-ONNX-VISAIOpenSpeechFlashINT8-v1.0.0.onnxmodel",
+      "sha256": "1ad5e9163ee3c73aefa28047e3dbf843f5e2155f61d83acc0661d3e64c9ebef6",
+      "size_bytes": 270512538,
+      "review_note": "CC BY-SA 4.0; Flash CTC data-only quantized derivative, exact license/notice and source maintained. Exact directly installable public package downloaded and SHA-256 verified. Flash is offline dictation only; not Normal, not streaming.",
+      "inference_tested": true,
+      "qualification": "Exact Nori v0.47.31 actual native CPU Thai dictation on 2.05 s sample (129 ms inference); worker reuse, unload and uninstall verified. Exact repo commit 70105e3c8c944260cb352a74fbe65f63ea1036eb; CI 53156378708 PASS; release asset independently downloaded and SHA-256 verified.",
+      "compatibility": "Nori v0.47.31 or newer; offline whole-utterance dictation only."
+    },
+    "Model-STT-ONNX-TyphoonASRRealtimeINT8": {
+      "repository_url": "https://github.com/funggier/Model-STT-ONNX-TyphoonASRRealtimeINT8",
+      "status": "builder-published",
+      "release_url": "https://github.com/funggier/Model-STT-ONNX-TyphoonASRRealtimeINT8/releases/tag/v1.0.0",
+      "builder_asset_url": "https://github.com/funggier/Model-STT-ONNX-TyphoonASRRealtimeINT8/releases/download/v1.0.0/Model-STT-ONNX-TyphoonASRRealtimeINT8-v1.0.0-source-builder.zip",
+      "builder_sha256": "8e346d33fcce6044cd770a06cceddb21bda682e94762e22c7d3b14ec47e08362",
+      "builder_size_bytes": 30106,
+      "review_note": "Source builder only; no weights, graph data or ready-to-install package published because additional OpenTyphoon terms and model redistribution rights need separate review. Requires separately authorized pinned inputs. Local tested ready archive retained. Offline transducer export only, not true realtime streaming.",
+      "inference_tested": true,
+      "qualification": "Exact Nori v0.47.31 actual native CPU Thai dictation on 2.05 s sample (112 ms inference); worker reuse, unload and uninstall verified. Exact repo commit a5e2ad55ca4599b4347aab0f63db11639a10d99c; CI 53156643010 PASS; release asset independently downloaded and SHA-256 verified.",
+      "compatibility": "Nori v0.47.31 or newer; offline whole-utterance dictation only."
     }
   },
   "hold_by_family": {
@@ -164,8 +200,8 @@
     "Supertonic": "OpenRAIL-M use restrictions; bundled native runtime obligations and release clearance pending.",
     "Kokoro": "Original rights hold, voice/model rights unresolved and GPL/LGPL/eSpeak-NG source obligations must be verified.",
     "Wayu": "CC BY-NC 4.0 personal-only; no publication of this bundle.",
-    "VISAI": "Offline Flash CTC adapter real Thai CPU test passed; local data package prepared; public release pending compatible Nori .31 and GitHub creation availability. CC BY-SA 4.0.",
-    "Pathumma": "Offline RNNT adapter real Thai CPU test passed; local data package prepared; public release pending compatible Nori .31 and GitHub creation availability. CC BY 4.0.",
-    "Typhoon": "Offline transducer actual Thai CPU test passed; local package retained; additional OpenTyphoon conditions not resolved for redistribution. Source builder release pending compatible Nori .31 and GitHub creation availability. Not true streaming."
+    "VISAI": "Both streaming and offline Flash CTC native CPU tested and directly installable verified public packages, CC BY-SA 4.0; different adapters and compatibility.",
+    "Pathumma": "CC BY 4.0 native RNNT offline CPU dictation; verified public direct package compatible with Nori v0.47.31 or newer.",
+    "Typhoon": "Offline transducer actual Thai CPU tested and public source-builder verified; additional OpenTyphoon conditions prevent direct package redistribution clearance. Local original retained; not true streaming."
   }
 }

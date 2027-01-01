@@ -112,5 +112,120 @@
         }
       }
     }
+  },
+  "Model-STT-ONNX-PathummaFastConformerRNNTINT8": {
+    "sha256": "99113c9c1022b4f339aacee0b521241af359530e7ed34a7926e3bbaa3e8b7fa3",
+    "size_bytes": 198743874,
+    "manifest": {
+      "format": "nori.model-package",
+      "format_version": 1,
+      "package": {
+        "id": "pathumma-fastconformer-rnnt-int8",
+        "kind": "stt",
+        "version": "1.0.0",
+        "title": "Pathumma FastConformer RNNT Large INT8",
+        "languages": [
+          "th"
+        ]
+      },
+      "runtime": {
+        "provider": "localonnx",
+        "adapter": "pathumma-rnnt-offline-v1",
+        "model": "assets/onnx/encoder_int8.onnx",
+        "decoder": "assets/onnx/decoder_joint.onnx",
+        "filterbank": "assets/mel_fb.npy",
+        "tokenizer": "assets/tokenizer.model"
+      },
+      "rights": {
+        "spdx": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "NECTEC / Pathumma STT FastConformer RNNT Large (Wayupuk Sommuang, Siwakorn Kaewwichai, Sakson Bunta, Pattara Tipaksorn); chanasia conversion to INT8 ONNX. NVIDIA FastConformer Transducer Large (en) base model, CC BY 4.0.",
+        "source": "https://huggingface.co/chanasia/Pathumma-stt-th-fastconformer-rnnt-large-int8/tree/6efbcc3d355a3e1b5170ddcce8843382d51a2ca2",
+        "review_status": "verified",
+        "usage": "commercial-allowed"
+      },
+      "files": {
+        "LICENSE.txt": {
+          "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+          "size": 17023
+        },
+        "NOTICE.txt": {
+          "sha256": "41ae32f7e536570372fc9ae114e2963ad344eaab38cdd2716d4d1c6e1327c037",
+          "size": 847
+        },
+        "assets/mel_fb.npy": {
+          "sha256": "3b46a4e8cb58b7331cbc051f227970f269f095c27f80271970ff936dfca9b3fb",
+          "size": 82368
+        },
+        "assets/onnx/decoder_joint.onnx": {
+          "sha256": "bc598d7e9dbb8a0d66bf1db73413763fe91942fe28975a7f2c3986cd2fc7b201",
+          "size": 26584368
+        },
+        "assets/onnx/encoder_int8.onnx": {
+          "sha256": "e6ca4765bd5337c46744d7143d3f1120aafae22f806a12fb89d06d420c6e170a",
+          "size": 171777305
+        },
+        "assets/tokenizer.model": {
+          "sha256": "15f51c3aee26e7e8931a2fc8dbdd8fe084611282ce1d727ca01a1dc98df91713",
+          "size": 279509
+        }
+      }
+    }
+  },
+  "Model-STT-ONNX-VISAIOpenSpeechFlashINT8": {
+    "sha256": "1ad5e9163ee3c73aefa28047e3dbf843f5e2155f61d83acc0661d3e64c9ebef6",
+    "size_bytes": 270512538,
+    "manifest": {
+      "format": "nori.model-package",
+      "format_version": 1,
+      "package": {
+        "id": "visai-openspeech-flash-int8",
+        "kind": "stt",
+        "version": "1.0.0",
+        "title": "VISAI OpenSpeech Offline Flash INT8",
+        "languages": [
+          "th",
+          "en",
+          "zh"
+        ]
+      },
+      "runtime": {
+        "provider": "localonnx",
+        "adapter": "visai-openspeech-ctc-offline-v1",
+        "model": "assets/encoder5.int8.onnx",
+        "spec": "assets/spec.json",
+        "tokenizer": "assets/tokenizer.model"
+      },
+      "rights": {
+        "spdx": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "VISAI OpenSpeech by VISAI AI; quantized conversion by ohmeet-com. Repackaged unchanged under CC BY-SA 4.0. Flash CTC only.",
+        "source": "https://huggingface.co/ohmeet-com/visai-openspeech-offline-flash-onnx-int8/tree/fbadff1b28029baf4715a5f79da3aef180d83647",
+        "review_status": "verified",
+        "usage": "commercial-allowed"
+      },
+      "files": {
+        "LICENSE.txt": {
+          "sha256": "cde7883b9050a1104f4ac19a1572aafd6e5d7323b68351aaf51fbf4beba54966",
+          "size": 18375
+        },
+        "NOTICE.txt": {
+          "sha256": "7d38d932a6673a1e16ee8c309a002164fe2528807a66778817c951ee4806d553",
+          "size": 797
+        },
+        "assets/encoder5.int8.onnx": {
+          "sha256": "c77105f98fa18d60e0934fb07e04d504c2d3f23decfa29dfde11f7f9669341e7",
+          "size": 269840787
+        },
+        "assets/spec.json": {
+          "sha256": "dbffe1b3eb828259fae4aa581bc51bb5b897a01f63eadbfc13a003c4f6c802f2",
+          "size": 213429
+        },
+        "assets/tokenizer.model": {
+          "sha256": "09932f3fff6cd869cc91de5bfb4f76599bff373e22bc1d26fe334a21dba3775f",
+          "size": 437113
+        }
+      }
+    }
   }
 }

@@ -11,8 +11,8 @@
     {
       "repository": "Model-STT-ONNX-PathummaFastConformerRNNTINT8",
       "repository_path": "../Model-STT-ONNX-PathummaFastConformerRNNTINT8",
-      "public_repository_url": null,
-      "repository_revision": "b796aad4e7b7753979f601fe1fea9bda81128db4",
+      "public_repository_url": "https://github.com/funggier/Model-STT-ONNX-PathummaFastConformerRNNTINT8",
+      "repository_revision": "d20019da281c24c411961c57a9c978fd41709b03",
       "kind": "stt",
       "provider": "LocalONNX",
       "runtime": {
@@ -42,7 +42,7 @@
         "usage": "commercial-allowed"
       },
       "review_note": "https://creativecommons.org/licenses/by/4.0/ No graph weights changed by this packaging. Runtime code lives separately in Nori. Exact graph and model metadata pins in source.json; original and converter cards in evidence. https://huggingface.co/chanasia/Pathumma-stt-th-fastconformer-rnnt-large-int8/tree/6efbcc3d355a3e1b5170ddcce8843382d51a2ca2 https://huggingface.co/nectec/Pathumma-stt-th-fastconformer-rnnt-large/tree/c9074ec12890932fe8bfe2e0380b52612201a596 Base: NVIDIA FastConformer Transducer Large (en), CC BY 4.0: https://huggingface.co/nvidia/stt_en_fastconformer_transducer_large",
-      "status": "prepared-local",
+      "status": "published-installable",
       "installable": true,
       "inference_tested": true,
       "archive": {
@@ -55,13 +55,14 @@
         "local_present": true
       },
       "metadata_path": "../Model-STT-ONNX-PathummaFastConformerRNNTINT8/release.json",
-      "compatibility": "Requires Nori v0.47.31 (release pending).",
-      "public_release_url": null,
-      "public_asset_url": null,
+      "compatibility": "Nori v0.47.31 or newer; offline whole-utterance dictation only.",
+      "public_release_url": "https://github.com/funggier/Model-STT-ONNX-PathummaFastConformerRNNTINT8/releases/tag/v1.0.0",
+      "public_asset_url": "https://github.com/funggier/Model-STT-ONNX-PathummaFastConformerRNNTINT8/releases/download/v1.0.0/Model-STT-ONNX-PathummaFastConformerRNNTINT8-v1.0.0.onnxmodel",
       "public_builder_asset_url": null,
-      "public_asset_sha256": null,
-      "publication_status": "not-published",
-      "publication_review": "Offline RNNT adapter real Thai CPU test passed; local data package prepared; public release pending compatible Nori .31 and GitHub creation availability. CC BY 4.0."
+      "public_asset_sha256": "99113c9c1022b4f339aacee0b521241af359530e7ed34a7926e3bbaa3e8b7fa3",
+      "publication_status": "package-published",
+      "publication_review": "CC BY 4.0; data-only native ONNX package; exact upstream source, attribution and license evidence preserved. Direct package publicly published and downloaded again to confirm exact SHA-256. Offline whole-utterance dictation only.",
+      "qualification": "Exact Nori v0.47.31 actual native CPU Thai dictation on 2.05 s sample (113 ms inference); worker reuse, unload and uninstall verified. Exact repo commit d20019da281c24c411961c57a9c978fd41709b03; CI 53155753194 PASS; release asset independently downloaded and SHA-256 verified."
     },
     {
       "repository": "Model-STT-ONNX-PaxaPoopeyASR",
@@ -121,8 +122,8 @@
     {
       "repository": "Model-STT-ONNX-TyphoonASRRealtimeINT8",
       "repository_path": "../Model-STT-ONNX-TyphoonASRRealtimeINT8",
-      "public_repository_url": null,
-      "repository_revision": "39bc7eb997d3cf2b654263f604268045b5862252",
+      "public_repository_url": "https://github.com/funggier/Model-STT-ONNX-TyphoonASRRealtimeINT8",
+      "repository_revision": "a5e2ad55ca4599b4347aab0f63db11639a10d99c",
       "kind": "stt",
       "provider": "LocalONNX",
       "runtime": {
@@ -165,19 +166,20 @@
         "local_present": true
       },
       "metadata_path": "../Model-STT-ONNX-TyphoonASRRealtimeINT8/release.json",
-      "compatibility": "Requires Nori v0.47.31 (release pending).",
-      "public_release_url": null,
+      "compatibility": "Nori v0.47.31 or newer; offline whole-utterance dictation only.",
+      "public_release_url": "https://github.com/funggier/Model-STT-ONNX-TyphoonASRRealtimeINT8/releases/tag/v1.0.0",
       "public_asset_url": null,
-      "public_builder_asset_url": null,
+      "public_builder_asset_url": "https://github.com/funggier/Model-STT-ONNX-TyphoonASRRealtimeINT8/releases/download/v1.0.0/Model-STT-ONNX-TyphoonASRRealtimeINT8-v1.0.0-source-builder.zip",
       "public_asset_sha256": null,
-      "publication_status": "not-published",
-      "publication_review": "Offline transducer actual Thai CPU test passed; local package retained; additional OpenTyphoon conditions not resolved for redistribution. Source builder release pending compatible Nori .31 and GitHub creation availability. Not true streaming."
+      "publication_status": "builder-published",
+      "publication_review": "Source builder only; no weights, graph data or ready-to-install package published because additional OpenTyphoon terms and model redistribution rights need separate review. Requires separately authorized pinned inputs. Local tested ready archive retained. Offline transducer export only, not true realtime streaming.",
+      "qualification": "Exact Nori v0.47.31 actual native CPU Thai dictation on 2.05 s sample (112 ms inference); worker reuse, unload and uninstall verified. Exact repo commit a5e2ad55ca4599b4347aab0f63db11639a10d99c; CI 53156643010 PASS; release asset independently downloaded and SHA-256 verified."
     },
     {
       "repository": "Model-STT-ONNX-VISAIOpenSpeechFlashINT8",
       "repository_path": "../Model-STT-ONNX-VISAIOpenSpeechFlashINT8",
-      "public_repository_url": null,
-      "repository_revision": "cdb51fdf27dba3d24bc547b8e6bcd3717eb0ff94",
+      "public_repository_url": "https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechFlashINT8",
+      "repository_revision": "70105e3c8c944260cb352a74fbe65f63ea1036eb",
       "kind": "stt",
       "provider": "LocalONNX",
       "runtime": {
@@ -208,7 +210,7 @@
         "usage": "commercial-allowed"
       },
       "review_note": "https://creativecommons.org/licenses/by-sa/4.0/ No graph weights changed by this packaging. Runtime code lives separately in Nori. Exact graph and model metadata pins in source.json; original and converter cards in evidence. https://huggingface.co/ohmeet-com/visai-openspeech-offline-flash-onnx-int8/tree/fbadff1b28029baf4715a5f79da3aef180d83647 https://huggingface.co/VISAI-AI/visai-openspeech-offline-flash-preview/tree/60b38667eb8ba881d532c18037aa3228a5f82e85 Powered by VISAI OpenSpeech. Source preview, ShareAlike obligations apply to derivatives. Only encoder greedy CTC Flash path included, no Normal attention decoder or streaming.",
-      "status": "prepared-local",
+      "status": "published-installable",
       "installable": true,
       "inference_tested": true,
       "archive": {
@@ -221,13 +223,14 @@
         "local_present": true
       },
       "metadata_path": "../Model-STT-ONNX-VISAIOpenSpeechFlashINT8/release.json",
-      "compatibility": "Requires Nori v0.47.31 (release pending).",
-      "public_release_url": null,
-      "public_asset_url": null,
+      "compatibility": "Nori v0.47.31 or newer; offline whole-utterance dictation only.",
+      "public_release_url": "https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechFlashINT8/releases/tag/v1.0.0",
+      "public_asset_url": "https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechFlashINT8/releases/download/v1.0.0/Model-STT-ONNX-VISAIOpenSpeechFlashINT8-v1.0.0.onnxmodel",
       "public_builder_asset_url": null,
-      "public_asset_sha256": null,
-      "publication_status": "not-published",
-      "publication_review": "Offline Flash CTC adapter real Thai CPU test passed; local data package prepared; public release pending compatible Nori .31 and GitHub creation availability. CC BY-SA 4.0."
+      "public_asset_sha256": "1ad5e9163ee3c73aefa28047e3dbf843f5e2155f61d83acc0661d3e64c9ebef6",
+      "publication_status": "package-published",
+      "publication_review": "CC BY-SA 4.0; Flash CTC data-only quantized derivative, exact license/notice and source maintained. Exact directly installable public package downloaded and SHA-256 verified. Flash is offline dictation only; not Normal, not streaming.",
+      "qualification": "Exact Nori v0.47.31 actual native CPU Thai dictation on 2.05 s sample (129 ms inference); worker reuse, unload and uninstall verified. Exact repo commit 70105e3c8c944260cb352a74fbe65f63ea1036eb; CI 53156378708 PASS; release asset independently downloaded and SHA-256 verified."
     },
     {
       "repository": "Model-STT-ONNX-VISAIOpenSpeechStreamingINT8",
@@ -284,7 +287,7 @@
       "public_builder_asset_url": null,
       "public_asset_sha256": "7e404b2b8a60cab6b37c81a033d32d82d2e578e89412f39eef82dedeba6e05a9",
       "publication_status": "package-published",
-      "publication_review": "Verified public CC BY-SA 4.0 source and quantized derivative, exact pins and original attribution/license. Data-only model asset digest and size verified after publishing. Native CPU and real Chromium Thai Live Voice tested; requires Nori v0.47.30 or newer. Offline VISAI model remains adapter-pending.",
+      "publication_review": "Verified public CC BY-SA 4.0 source and quantized derivative, exact pins and original attribution/license. Data-only model asset digest and size verified after publishing. Native CPU and real Chromium Thai Live Voice tested; requires Nori v0.47.30 or newer. Separate offline Flash CTC model is published for Nori v0.47.31 or newer.",
       "qualification": "Actual native CPU and Chromium Thai Live Voice; exact public archive SHA verified."
     },
     {
