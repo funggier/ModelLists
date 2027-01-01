@@ -142,10 +142,22 @@
       "inference_tested": true,
       "qualification": "Nori v0.47.30 actual install, English and Thai CPU transcribe (17.10 / 11.49 s), uninstall. Exact CI 53144582046 PASS; downloaded builder ZIP verified.",
       "compatibility": "Nori v0.47.30 or newer."
+    },
+    "Model-STT-Python-WhisperLargeV3Turbo": {
+      "repository_url": "https://github.com/funggier/Model-STT-Python-WhisperLargeV3Turbo",
+      "status": "builder-published",
+      "release_url": "https://github.com/funggier/Model-STT-Python-WhisperLargeV3Turbo/releases/tag/v1.0.0",
+      "builder_asset_url": "https://github.com/funggier/Model-STT-Python-WhisperLargeV3Turbo/releases/download/v1.0.0/Model-STT-Python-WhisperLargeV3Turbo-SourceBuilder-v1.0.0.zip",
+      "builder_sha256": "8ac1d29ba0b61b2b4241633dcfeb9f96be392d558193f38a7d3c4a37324991e2",
+      "builder_size_bytes": 945972,
+      "review_note": "Source builder with exact official upstream model and 24 pinned wheels; native binary runtime redistribution obligations unresolved. No weights or wheels included; original ready archive retained.",
+      "inference_tested": true,
+      "qualification": "Nori v0.47.30 actual install, English and Thai CPU transcribe (24.71 / 14.64 s), uninstall. Exact commit 5b80cbc6ec085e5c34e8bac44a5d75093d50bea8; CI 53148630471 PASS; downloaded builder ZIP verified.",
+      "compatibility": "Nori v0.47.30 or newer."
     }
   },
   "hold_by_family": {
-    "Whisper": "Whisper model MIT; actual CPU tests on all five. Public source builders avoid bundling native FFmpeg/PyAV and other binaries whose redistribution terms are not resolved; LargeV3Turbo GitHub creation rate-limited, local tested package retained.",
+    "Whisper": "Whisper model MIT; all five real CPU tested and public source-builder releases verified. Bundles avoid native runtime redistribution. Original ready archives retained.",
     "MakHam": "Model declares Apache-2.0; training/voice attribution plus native dependency and wheel/source obligations still require review.",
     "FastThai": "Model code declares Apache-2.0; exact Som voice/model/training rights and native/GPL obligations unresolved.",
     "Melo": "Model card MIT; bundled native sherpa/ONNX Runtime provenance and missing wheel notices plus model/voice review pending.",

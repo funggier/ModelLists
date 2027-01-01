@@ -12,7 +12,7 @@
       "repository": "Model-STT-ONNX-PathummaFastConformerRNNTINT8",
       "repository_path": "../Model-STT-ONNX-PathummaFastConformerRNNTINT8",
       "public_repository_url": null,
-      "repository_revision": "f4071eefcdc653ed5887b1651a1fa93ae03a9360",
+      "repository_revision": "b796aad4e7b7753979f601fe1fea9bda81128db4",
       "kind": "stt",
       "provider": "LocalONNX",
       "runtime": {
@@ -122,7 +122,7 @@
       "repository": "Model-STT-ONNX-TyphoonASRRealtimeINT8",
       "repository_path": "../Model-STT-ONNX-TyphoonASRRealtimeINT8",
       "public_repository_url": null,
-      "repository_revision": "3d4021f033a10b217a5daaa353b8341204dab484",
+      "repository_revision": "39bc7eb997d3cf2b654263f604268045b5862252",
       "kind": "stt",
       "provider": "LocalONNX",
       "runtime": {
@@ -177,7 +177,7 @@
       "repository": "Model-STT-ONNX-VISAIOpenSpeechFlashINT8",
       "repository_path": "../Model-STT-ONNX-VISAIOpenSpeechFlashINT8",
       "public_repository_url": null,
-      "repository_revision": "ae6e55c251c85d50c0a11752b2e4d804db07b298",
+      "repository_revision": "cdb51fdf27dba3d24bc547b8e6bcd3717eb0ff94",
       "kind": "stt",
       "provider": "LocalONNX",
       "runtime": {
@@ -440,7 +440,7 @@
     {
       "repository": "Model-STT-Python-WhisperLargeV3Turbo",
       "repository_path": "../Model-STT-Python-WhisperLargeV3Turbo",
-      "public_repository_url": null,
+      "public_repository_url": "https://github.com/funggier/Model-STT-Python-WhisperLargeV3Turbo",
       "repository_revision": "5b80cbc6ec085e5c34e8bac44a5d75093d50bea8",
       "kind": "stt",
       "inference_tested": true,
@@ -579,12 +579,14 @@
         "local_present": true
       },
       "metadata_path": "../Model-STT-Python-WhisperLargeV3Turbo/release.json",
-      "public_release_url": null,
+      "public_release_url": "https://github.com/funggier/Model-STT-Python-WhisperLargeV3Turbo/releases/tag/v1.0.0",
       "public_asset_url": null,
-      "public_builder_asset_url": null,
+      "public_builder_asset_url": "https://github.com/funggier/Model-STT-Python-WhisperLargeV3Turbo/releases/download/v1.0.0/Model-STT-Python-WhisperLargeV3Turbo-SourceBuilder-v1.0.0.zip",
       "public_asset_sha256": null,
-      "publication_status": "not-published",
-      "publication_review": "Whisper model MIT; actual CPU tests on all five. Public source builders avoid bundling native FFmpeg/PyAV and other binaries whose redistribution terms are not resolved; LargeV3Turbo GitHub creation rate-limited, local tested package retained."
+      "publication_status": "builder-published",
+      "publication_review": "Source builder with exact official upstream model and 24 pinned wheels; native binary runtime redistribution obligations unresolved. No weights or wheels included; original ready archive retained.",
+      "qualification": "Nori v0.47.30 actual install, English and Thai CPU transcribe (24.71 / 14.64 s), uninstall. Exact commit 5b80cbc6ec085e5c34e8bac44a5d75093d50bea8; CI 53148630471 PASS; downloaded builder ZIP verified.",
+      "compatibility": "Nori v0.47.30 or newer."
     },
     {
       "repository": "Model-STT-Python-WhisperMedium",
