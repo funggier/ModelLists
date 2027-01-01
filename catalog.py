@@ -32,6 +32,16 @@ def catalog(verify_hash=False):
                 b=(r/s["card_path"]).read_bytes()
                 assert hashlib.sha256(b).hexdigest()==s["card_sha256"]
                 assert hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest()==s["card_git_blob_oid"]
+            if c["artifact_status"]=="staged-verified":
+                v=read(r/"evidence"/"asset-verification.json")
+                assert v["source_inputs_verified"] and not v["installable"] and not v["inference_tested"]
+                assert len(v["assets"])==len(c["assets"])
+                vby={a["path"]:a for a in v["assets"]}
+                for a in c["assets"]:
+                    b=vby[a["path"]]
+                    assert a["size_bytes"]==b["size_bytes"] and a["git_blob_oid"]==b["git_blob_oid"] and a["verified_sha256"]==b["sha256"]
+                lic=c["license_text_reference"]
+                assert hashlib.sha256((r/lic["path"]).read_bytes()).hexdigest()==lic["sha256"]
             entry.update({"provider":"LocalONNX","runtime":{"proposed_adapter":c["proposed_adapter"],"mode":c["mode"],"note":c["runtime_note"]},"package":c["package"],"upstream":c["sources"][0]["url"],"rights":c["rights"],"review_note":c["review_note"],"status":c["status"],"artifact_status":c["artifact_status"],"installable":False,"expected_input_size_bytes":c["expected_input_size_bytes"],"archive":None,"metadata_path":repo_path+"/candidate.json"})
         elif runtime=="Python":
             rel=read(r/"release.json"); m=read(r/"manifest.json")
@@ -77,7 +87,7 @@ def catalog(verify_hash=False):
     assert len({e["package"]["id"] for e in result})==len(result),"Duplicate package ID"
     return {"schema_version":1,"catalog":"ModelLists","publication":{"status":"local-only","catalog_public_url":None,"nori_release_link":None},"description":"ModelLists local catalog; model archives and licensing remain independent.","models":result}
 def md(c):
-    lines=["# ModelLists","", "แค็ตตาล็อกโมเดลแยกตาม Runtime และงาน / Independent model catalog by runtime and task.","","- **LocalPython (.lpmodel):** ผ่าน Python worker; แม้น้ำหนักภายในจะเป็น ONNX ก็ยังนับเป็น LocalPython","- **LocalONNX (.onnxmodel):** ใช้ ONNX adapter โดยตรง ไม่ใช่ Python worker","- **STT:** แปลงเสียงเป็นข้อความ / Speech-to-text","- **TTS:** อ่านข้อความเป็นเสียง / Text-to-speech","","สถานะ prepared-local หมายถึงมีแพ็กเกจในเครื่องและตรวจสอบ SHA-256 แล้ว ไม่ได้รับรองการทำงานจริงหรือสิทธิ์เชิงพาณิชย์","สถานะ gated-no-weights หมายถึงยังไม่มีไฟล์น้ำหนักและผู้ใช้ต้องได้รับอนุญาตจากต้นทางก่อน; prepared-local-gated หมายถึงผู้ใช้ได้รับอนุญาตและมีแพ็กเกจที่ตรวจสอบแล้วในเครื่องเท่านั้น ไม่ได้อนุญาตให้เผยแพร่ไฟล์","","สถานะ adapter-pending หมายถึงมีข้อมูลต้นทางและแผน adapter แต่ยังติดตั้งหรือใช้งานใน Nori ไม่ได้ ไม่ใช่แพ็กเกจที่ผ่านการทดสอบ","", "ไฟล์ [models.json](models.json) เก็บภาษา รายละเอียดสิทธิ์ ลิงก์ต้นทาง เวอร์ชัน ขนาด และ SHA-256 แบบเต็ม พร้อม commit ของ repo ที่ตรวจสอบไว้","","## LocalPython"]
+    lines=["# ModelLists","", "แค็ตตาล็อกโมเดลแยกตาม Runtime และงาน / Independent model catalog by runtime and task.","","- **LocalPython (.lpmodel):** ผ่าน Python worker; แม้น้ำหนักภายในจะเป็น ONNX ก็ยังนับเป็น LocalPython","- **LocalONNX (.onnxmodel):** ใช้ ONNX adapter โดยตรง ไม่ใช่ Python worker","- **STT:** แปลงเสียงเป็นข้อความ / Speech-to-text","- **TTS:** อ่านข้อความเป็นเสียง / Text-to-speech","","สถานะ prepared-local หมายถึงมีแพ็กเกจในเครื่องและตรวจสอบ SHA-256 แล้ว ไม่ได้รับรองการทำงานจริงหรือสิทธิ์เชิงพาณิชย์","สถานะ gated-no-weights หมายถึงยังไม่มีไฟล์น้ำหนักและผู้ใช้ต้องได้รับอนุญาตจากต้นทางก่อน; prepared-local-gated หมายถึงผู้ใช้ได้รับอนุญาตและมีแพ็กเกจที่ตรวจสอบแล้วในเครื่องเท่านั้น ไม่ได้อนุญาตให้เผยแพร่ไฟล์","","สถานะ adapter-pending หมายถึงมีข้อมูลต้นทางและแผน adapter แต่ยังติดตั้งหรือใช้งานใน Nori ไม่ได้ ไม่ใช่แพ็กเกจที่ผ่านการทดสอบ (staged-verified หมายถึงไฟล์ต้นทางดาวน์โหลดและตรวจ SHA แล้วเท่านั้น)","", "ไฟล์ [models.json](models.json) เก็บภาษา รายละเอียดสิทธิ์ ลิงก์ต้นทาง เวอร์ชัน ขนาด และ SHA-256 แบบเต็ม พร้อม commit ของ repo ที่ตรวจสอบไว้","","## LocalPython"]
     for provider in ("LocalPython","LocalONNX"):
         if provider=="LocalONNX":lines+=["","## LocalONNX"]
         for kind in ("stt","tts"):
