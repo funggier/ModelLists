@@ -54,7 +54,7 @@
       "repository": "Model-STT-ONNX-PaxaPoopeyASR",
       "repository_path": "../Model-STT-ONNX-PaxaPoopeyASR",
       "public_repository_url": "https://github.com/funggier/Model-STT-ONNX-PaxaPoopeyASR",
-      "repository_revision": "4ddde9230ac24fc4f99544b9eb560d2ef18e31a7",
+      "repository_revision": "ec0c15f2ed1bc0ab3d40d23f6528363d6bec35f5",
       "kind": "stt",
       "provider": "LocalONNX",
       "runtime": {
