@@ -52,7 +52,7 @@
         "format": "nori.model-package",
         "format_version": 1,
         "payload_files": 6,
-        "local_present": true
+        "local_present": false
       },
       "metadata_path": "../Model-STT-ONNX-PathummaFastConformerRNNTINT8/release.json",
       "compatibility": "Nori v0.47.31 or newer; offline whole-utterance dictation only.",
@@ -105,7 +105,7 @@
         "format": "nori.model-package",
         "format_version": 1,
         "payload_files": 5,
-        "local_present": true
+        "local_present": false
       },
       "metadata_path": "../Model-STT-ONNX-PaxaPoopeyASR/release.json",
       "public_release_url": "https://github.com/funggier/Model-STT-ONNX-PaxaPoopeyASR/releases/tag/v1.0.0",
@@ -220,7 +220,7 @@
         "format": "nori.model-package",
         "format_version": 1,
         "payload_files": 5,
-        "local_present": true
+        "local_present": false
       },
       "metadata_path": "../Model-STT-ONNX-VISAIOpenSpeechFlashINT8/release.json",
       "compatibility": "Nori v0.47.31 or newer; offline whole-utterance dictation only.",
@@ -278,7 +278,7 @@
         "format": "nori.model-package",
         "format_version": 1,
         "payload_files": 6,
-        "local_present": true
+        "local_present": false
       },
       "metadata_path": "../Model-STT-ONNX-VISAIOpenSpeechStreamingINT8/release.json",
       "compatibility": "Nori v0.47.30 or newer; Live Voice streaming only, not whole-clip dictation.",
