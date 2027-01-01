@@ -1,0 +1,116 @@
+{
+  "Model-STT-ONNX-PaxaPoopeyASR": {
+    "sha256": "f5d5ab63f2235eff24c15140737b82407e48b509e3c0be1499b8669796f5fba8",
+    "size_bytes": 51396533,
+    "manifest": {
+      "format": "nori.model-package",
+      "format_version": 1,
+      "package": {
+        "id": "paxa-poopeyasr-50m",
+        "version": "1.0.0",
+        "kind": "stt",
+        "title": "Paxa PoopeyASR 50M (INT8, CPU)",
+        "languages": [
+          "th",
+          "en"
+        ]
+      },
+      "runtime": {
+        "provider": "localonnx",
+        "adapter": "paxa-poopeyasr-ctc-v1",
+        "model": "assets/model.int8.onnx"
+      },
+      "rights": {
+        "spdx": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "Paxa Labs, Paxa PoopeyASR 50M; preserve all original model license and notices.",
+        "source": "https://huggingface.co/paxalabs/paxa-poopeyasr-50m/tree/8663a4bceb31ca0c7993a786dd1ea7fbb418c220",
+        "review_status": "review_required",
+        "usage": "review-required"
+      },
+      "files": {
+        "assets/model.int8.onnx": {
+          "sha256": "b96698a4e746162191e1b9b6fb4d9a2d1e8873f80b7129e72dadd8fdba0df02a",
+          "size": 56959865
+        },
+        "LICENSE.txt": {
+          "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+          "size": 20138
+        },
+        "assets/config.json": {
+          "sha256": "78358f5c3641330c906baa889367943c5d7d145d3c88a234f4112a7b24c4ca4b",
+          "size": 1109
+        },
+        "NOTICE.txt": {
+          "sha256": "734af58a1c4829a894715531064ca96a4bba91961268cb055679f9fa64579a66",
+          "size": 602
+        },
+        "licenses/LICENSE-APACHE.txt": {
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "size": 11358
+        }
+      }
+    }
+  },
+  "Model-STT-ONNX-VISAIOpenSpeechStreamingINT8": {
+    "sha256": "7e404b2b8a60cab6b37c81a033d32d82d2e578e89412f39eef82dedeba6e05a9",
+    "size_bytes": 182642326,
+    "manifest": {
+      "format": "nori.model-package",
+      "format_version": 1,
+      "package": {
+        "id": "visai-openspeech-streaming-int8",
+        "version": "1.0.0",
+        "kind": "stt",
+        "title": "VISAI OpenSpeech Streaming Flash (INT8, 400 ms)",
+        "languages": [
+          "th",
+          "en",
+          "zh"
+        ]
+      },
+      "runtime": {
+        "provider": "localonnx",
+        "adapter": "visai-openspeech-ctc-stream-v1",
+        "model": "assets/encoder_chunk_c5.int8.onnx",
+        "frontend": "assets/frontend.fp32.onnx",
+        "spec": "assets/spec.json",
+        "tokenizer": "assets/tokenizer.model"
+      },
+      "rights": {
+        "spdx": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "VISAI OpenSpeech by VISAI AI; INT8 conversion by PyThaiNLP. Repackaged unchanged with license and notice.",
+        "source": "https://huggingface.co/pythainlp/pythaiasr-visai-openspeech-streaming-flash-preview-onnx/tree/b35abbf0f09cd01d791ca58be16138ba3caad6d6",
+        "review_status": "verified",
+        "usage": "commercial-allowed"
+      },
+      "files": {
+        "LICENSE.txt": {
+          "sha256": "cde7883b9050a1104f4ac19a1572aafd6e5d7323b68351aaf51fbf4beba54966",
+          "size": 18375
+        },
+        "NOTICE.txt": {
+          "sha256": "80b3097268f365133642190cd4410a93befa3c0ef40476d89668cd1a552b3768",
+          "size": 836
+        },
+        "assets/encoder_chunk_c5.int8.onnx": {
+          "sha256": "bbe240fe4f8db49db10d5a86402ea325847367ad864e875dff1e3a669ab43400",
+          "size": 266345482
+        },
+        "assets/frontend.fp32.onnx": {
+          "sha256": "ce652eb1c30328b60a1c20381640552dd66f8dae03c2b59b7331f315cbf1e2aa",
+          "size": 1147710
+        },
+        "assets/spec.json": {
+          "sha256": "03d1594837955c6272ecdde15e845ee01c788e5077965c354b735856502e1c2f",
+          "size": 212593
+        },
+        "assets/tokenizer.model": {
+          "sha256": "09932f3fff6cd869cc91de5bfb4f76599bff373e22bc1d26fe334a21dba3775f",
+          "size": 437113
+        }
+      }
+    }
+  }
+}

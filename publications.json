@@ -7,7 +7,10 @@
       "release_url": "https://github.com/funggier/Model-STT-ONNX-PaxaPoopeyASR/releases/tag/v1.0.0",
       "asset_url": "https://github.com/funggier/Model-STT-ONNX-PaxaPoopeyASR/releases/download/v1.0.0/Model-STT-ONNX-PaxaPoopeyASR-v1.0.0.onnxmodel",
       "review_note": "Public release verified, data-only package rights reviewed against exact CC BY-SA 4.0 model license/NOTICE and upstream permitted sharing. Attribution, change disclosure and ShareAlike apply. No executable/runtime; native Nori Thai and English tests passed. Unauthenticated download SHA-256 matches exact verified local asset.",
-      "sha256": "f5d5ab63f2235eff24c15140737b82407e48b509e3c0be1499b8669796f5fba8"
+      "sha256": "f5d5ab63f2235eff24c15140737b82407e48b509e3c0be1499b8669796f5fba8",
+      "inference_tested": true,
+      "qualification": "Actual Nori v0.47.28 CPU Thai and English dictation; exact public archive SHA verified.",
+      "compatibility": "Nori v0.47.28 or newer; whole-clip dictation."
     },
     "Model-STT-ONNX-VISAIOpenSpeechStreamingINT8": {
       "repository_url": "https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8",
@@ -15,19 +18,142 @@
       "release_url": "https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8/releases/tag/v1.0.0",
       "asset_url": "https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8/releases/download/v1.0.0/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8-v1.0.0.onnxmodel",
       "review_note": "Verified public CC BY-SA 4.0 source and quantized derivative, exact pins and original attribution/license. Data-only model asset digest and size verified after publishing. Native CPU and real Chromium Thai Live Voice tested; requires Nori v0.47.30 or newer. Offline VISAI model remains adapter-pending.",
-      "sha256": "7e404b2b8a60cab6b37c81a033d32d82d2e578e89412f39eef82dedeba6e05a9"
+      "sha256": "7e404b2b8a60cab6b37c81a033d32d82d2e578e89412f39eef82dedeba6e05a9",
+      "inference_tested": true,
+      "qualification": "Actual native CPU and Chromium Thai Live Voice; exact public archive SHA verified.",
+      "compatibility": "Nori v0.47.30 or newer; Live Voice streaming only, not whole-clip dictation."
+    },
+    "Model-TTS-Python-MeloChineseONNX": {
+      "repository_url": "https://github.com/funggier/Model-TTS-Python-MeloChineseONNX",
+      "status": "builder-published",
+      "release_url": "https://github.com/funggier/Model-TTS-Python-MeloChineseONNX/releases/tag/v1.0.0",
+      "builder_asset_url": "https://github.com/funggier/Model-TTS-Python-MeloChineseONNX/releases/download/v1.0.0/Model-TTS-Python-MeloChineseONNX-v1.0.0-source-builder.zip",
+      "builder_sha256": "f068f2fdf5f0dfca05195bd88be370cf63c0411728b79c02f2c8dba0417da0e1",
+      "builder_size_bytes": 84303,
+      "review_note": "MIT upstream model; source builder excludes weights/native binary wheels due to unresolved runtime redistribution obligations. Preserve original locally verified installable package.",
+      "inference_tested": true,
+      "qualification": "Nori v0.47.30 actual install, Mandarin CPU synthesis 44.1 kHz, 2.17 s, uninstall. Exact release commit 7a2037cfadbdb9e8e3c910d5250a6127eed7f0e8; CI 53143928000 PASS.",
+      "compatibility": "Nori v0.47.30 or newer."
+    },
+    "Model-TTS-Python-Supertonic3MultilingualINT8": {
+      "repository_url": "https://github.com/funggier/Model-TTS-Python-Supertonic3MultilingualINT8",
+      "status": "builder-published",
+      "release_url": "https://github.com/funggier/Model-TTS-Python-Supertonic3MultilingualINT8/releases/tag/v1.0.0",
+      "builder_asset_url": "https://github.com/funggier/Model-TTS-Python-Supertonic3MultilingualINT8/releases/download/v1.0.0/Model-TTS-Python-Supertonic3MultilingualINT8-v1.0.0-source-builder.zip",
+      "builder_sha256": "84be8651b30908ed0da970387903cb02b610f93dacdca1b6ed9b219497ce0e93",
+      "builder_size_bytes": 93737,
+      "review_note": "OpenRAIL-M use restrictions; native/runtime redistribution unresolved; builder excludes weights and wheels. Local ready archive retained.",
+      "inference_tested": true,
+      "qualification": "Nori v0.47.30 actual install, English CPU synthesis 44.1 kHz, 2.56 s, uninstall. Exact commit a353628dda09294700b5a8dea1f0e7a07e7989f3; CI 53143949131 PASS.",
+      "compatibility": "Nori v0.47.30 or newer."
+    },
+    "Model-TTS-Python-WayuPaxaEdgeNC": {
+      "repository_url": "https://github.com/funggier/Model-TTS-Python-WayuPaxaEdgeNC",
+      "status": "builder-published",
+      "release_url": "https://github.com/funggier/Model-TTS-Python-WayuPaxaEdgeNC/releases/tag/v1.0.0",
+      "builder_asset_url": "https://github.com/funggier/Model-TTS-Python-WayuPaxaEdgeNC/releases/download/v1.0.0/Model-TTS-Python-WayuPaxaEdgeNC-v1.0.0-source-builder.zip",
+      "builder_sha256": "3b306e466f9013b26730d8babe01f825c0f3ba4cf14a8eb3f9f82eb0a01e813c",
+      "builder_size_bytes": 356349,
+      "review_note": "CC BY-NC 4.0 and acceptable-use terms; personal-only, requires lawful original or exact separately obtained inputs; no weights or wheels redistributed. Ready local archive retained.",
+      "inference_tested": true,
+      "qualification": "Nori v0.47.30 actual install, Thai CPU synthesis 24 kHz, 2.4 s, uninstall. Commit 09019cf182d252cb2192cea0df17440bf58c22a4; CI 53143970342 PASS.",
+      "compatibility": "Nori v0.47.30 or newer."
+    },
+    "Model-TTS-Python-FastThaiG2PThaiSom": {
+      "repository_url": "https://github.com/funggier/Model-TTS-Python-FastThaiG2PThaiSom",
+      "status": "builder-published",
+      "release_url": "https://github.com/funggier/Model-TTS-Python-FastThaiG2PThaiSom/releases/tag/v0.3.0",
+      "builder_asset_url": "https://github.com/funggier/Model-TTS-Python-FastThaiG2PThaiSom/releases/download/v0.3.0/Model-TTS-Python-FastThaiG2PThaiSom-v0.3.0-source-builder.zip",
+      "builder_sha256": "d10d23b0b947cd9ddbf81ad15bda6cd63dc52204ec5121978dd7b329901ba5ab",
+      "builder_size_bytes": 194069,
+      "review_note": "Pinned upstream source builder; 28/28 downloaded inputs, actual offline rebuild 76 payload files. Native binary redistribution unclear; no weights or wheels included. Keep original ready local package.",
+      "inference_tested": true,
+      "qualification": "Nori v0.47.30 actual install, Thai CPU synthesis 24 kHz, 3.24 s, uninstall. Exact CI 53144108380 PASS.",
+      "compatibility": "Nori v0.47.30 or newer."
+    },
+    "Model-TTS-Python-KokoroMultilingualINT8": {
+      "repository_url": "https://github.com/funggier/Model-TTS-Python-KokoroMultilingualINT8",
+      "status": "builder-published",
+      "release_url": "https://github.com/funggier/Model-TTS-Python-KokoroMultilingualINT8/releases/tag/v1.0.0",
+      "builder_asset_url": "https://github.com/funggier/Model-TTS-Python-KokoroMultilingualINT8/releases/download/v1.0.0/Model-TTS-Python-KokoroMultilingualINT8-v1.0.0-source-builder.zip",
+      "builder_sha256": "8883bf59871ca541bb49281b9b8c3a7aa6b8569b7d7c1a970339708fbdecc064",
+      "builder_size_bytes": 193860,
+      "review_note": "Source builder requires separately authorized original/inputs; only 30/35 upstream links matched, 5 manually required including exact wheels and eSpeak source. No weights or wheels redistributed. Preserve ready local package.",
+      "inference_tested": true,
+      "qualification": "Nori v0.47.30 actual install and CPU synthesis EN/ES/FR/HI/IT/JA/PT, 24 kHz PCM, uninstall. Exact original rebuild 91 payload files, CI 53144126175 PASS.",
+      "compatibility": "Nori v0.47.30 or newer."
+    },
+    "Model-TTS-Python-MakHamParadee": {
+      "repository_url": "https://github.com/funggier/Model-TTS-Python-MakHamParadee",
+      "status": "builder-published",
+      "release_url": "https://github.com/funggier/Model-TTS-Python-MakHamParadee/releases/tag/v1.0.0",
+      "builder_asset_url": "https://github.com/funggier/Model-TTS-Python-MakHamParadee/releases/download/v1.0.0/Model-TTS-Python-MakHamParadee-v1.0.0-source-builder.zip",
+      "builder_sha256": "38e443b6db8e8038f9cb8694cd679f56d50af7b768c2d82501129e173c84a100",
+      "builder_size_bytes": 197764,
+      "review_note": "Source builder with 27/27 pinned publisher inputs; exact payload independently rebuilt. No native weights/wheels redistributed; keep local ready package.",
+      "inference_tested": true,
+      "qualification": "Nori v0.47.30 actual install, Thai CPU synthesis 24 kHz, 3.675 s, uninstall. Commit 22e61af1639ca8c352de663c1c0979b61e0b599b; CI 53144148128 PASS.",
+      "compatibility": "Nori v0.47.30 or newer."
+    },
+    "Model-STT-Python-WhisperTiny": {
+      "repository_url": "https://github.com/funggier/Model-STT-Python-WhisperTiny",
+      "status": "builder-published",
+      "release_url": "https://github.com/funggier/Model-STT-Python-WhisperTiny/releases/tag/v1.0.3",
+      "builder_asset_url": "https://github.com/funggier/Model-STT-Python-WhisperTiny/releases/download/v1.0.3/Model-STT-Python-WhisperTiny-SourceBuilder-v1.0.3.zip",
+      "builder_sha256": "aaff8eba28e8232f62bed64634d0ce2d12b76bb9a2017ac0cf7934f03ccb0443",
+      "builder_size_bytes": 885330,
+      "review_note": "Source builder with exact official upstream model and 24 pinned wheels; binary runtime redistribution obligations unresolved. No model weights or wheels included. Original ready local package retained.",
+      "inference_tested": true,
+      "qualification": "Nori v0.47.30 actual install, English and Thai CPU transcribe (2.83 / 2.33 s), uninstall. Exact CI 53144497318 PASS; downloaded builder ZIP verified.",
+      "compatibility": "Nori v0.47.30 or newer."
+    },
+    "Model-STT-Python-WhisperBase": {
+      "repository_url": "https://github.com/funggier/Model-STT-Python-WhisperBase",
+      "status": "builder-published",
+      "release_url": "https://github.com/funggier/Model-STT-Python-WhisperBase/releases/tag/v1.0.0",
+      "builder_asset_url": "https://github.com/funggier/Model-STT-Python-WhisperBase/releases/download/v1.0.0/Model-STT-Python-WhisperBase-SourceBuilder-v1.0.0.zip",
+      "builder_sha256": "7c446858baeab360c81cfa60b15df5bafa973926e28f7a47459643b9d741f500",
+      "builder_size_bytes": 885286,
+      "review_note": "Source builder with exact official upstream model and 24 pinned wheels; binary runtime redistribution obligations unresolved. No model weights or wheels included. Original ready local package retained.",
+      "inference_tested": true,
+      "qualification": "Nori v0.47.30 actual install, English and Thai CPU transcribe (3.49 / 2.89 s), uninstall. Exact CI 53144532554 PASS; downloaded builder ZIP verified.",
+      "compatibility": "Nori v0.47.30 or newer."
+    },
+    "Model-STT-Python-WhisperSmall": {
+      "repository_url": "https://github.com/funggier/Model-STT-Python-WhisperSmall",
+      "status": "builder-published",
+      "release_url": "https://github.com/funggier/Model-STT-Python-WhisperSmall/releases/tag/v1.0.0",
+      "builder_asset_url": "https://github.com/funggier/Model-STT-Python-WhisperSmall/releases/download/v1.0.0/Model-STT-Python-WhisperSmall-SourceBuilder-v1.0.0.zip",
+      "builder_sha256": "87807e8c30d756bc9c1e9e8b4e2b6cb3336329fa008cf1ea8788795abdee16f3",
+      "builder_size_bytes": 885350,
+      "review_note": "Source builder with exact official upstream model and 24 pinned wheels; binary runtime redistribution obligations unresolved. No model weights or wheels included. Original ready local package retained.",
+      "inference_tested": true,
+      "qualification": "Nori v0.47.30 actual install, English and Thai CPU transcribe (7.19 / 5.12 s), uninstall. Exact CI 53144561097 PASS; downloaded builder ZIP verified.",
+      "compatibility": "Nori v0.47.30 or newer."
+    },
+    "Model-STT-Python-WhisperMedium": {
+      "repository_url": "https://github.com/funggier/Model-STT-Python-WhisperMedium",
+      "status": "builder-published",
+      "release_url": "https://github.com/funggier/Model-STT-Python-WhisperMedium/releases/tag/v1.0.0",
+      "builder_asset_url": "https://github.com/funggier/Model-STT-Python-WhisperMedium/releases/download/v1.0.0/Model-STT-Python-WhisperMedium-SourceBuilder-v1.0.0.zip",
+      "builder_sha256": "feb1a357f78da2299e0443860a76082563e800207730a6884e651a6d44c87cba",
+      "builder_size_bytes": 885411,
+      "review_note": "Source builder with exact official upstream model and 24 pinned wheels; binary runtime redistribution obligations unresolved. No model weights or wheels included. Original ready local package retained.",
+      "inference_tested": true,
+      "qualification": "Nori v0.47.30 actual install, English and Thai CPU transcribe (17.10 / 11.49 s), uninstall. Exact CI 53144582046 PASS; downloaded builder ZIP verified.",
+      "compatibility": "Nori v0.47.30 or newer."
     }
   },
   "hold_by_family": {
-    "Whisper": "Bundle has unresolved native FFmpeg/PyAV corresponding-source/third-party notice and wheel license obligations; extracted worker source rights are not independently licensed for release.",
+    "Whisper": "Whisper model MIT; actual CPU tests on all five. Public source builders avoid bundling native FFmpeg/PyAV and other binaries whose redistribution terms are not resolved; LargeV3Turbo GitHub creation rate-limited, local tested package retained.",
     "MakHam": "Model declares Apache-2.0; training/voice attribution plus native dependency and wheel/source obligations still require review.",
     "FastThai": "Model code declares Apache-2.0; exact Som voice/model/training rights and native/GPL obligations unresolved.",
     "Melo": "Model card MIT; bundled native sherpa/ONNX Runtime provenance and missing wheel notices plus model/voice review pending.",
     "Supertonic": "OpenRAIL-M use restrictions; bundled native runtime obligations and release clearance pending.",
     "Kokoro": "Original rights hold, voice/model rights unresolved and GPL/LGPL/eSpeak-NG source obligations must be verified.",
     "Wayu": "CC BY-NC 4.0 personal-only; no publication of this bundle.",
-    "VISAI": "Adapter pending; input assets verified, original CC BY-SA attribution/sharealike requirements; no installable model package.",
-    "Pathumma": "Adapter pending; input assets verified, CC BY 4.0 declaration; verify base model obligations before redistribution.",
-    "Typhoon": "Adapter pending; input assets verified, CC BY 4.0 declaration plus OpenTyphoon terms/privacy and NVIDIA base obligations; not true streaming."
+    "VISAI": "Offline Flash CTC adapter real Thai CPU test passed; local data package prepared; public release pending compatible Nori .31 and GitHub creation availability. CC BY-SA 4.0.",
+    "Pathumma": "Offline RNNT adapter real Thai CPU test passed; local data package prepared; public release pending compatible Nori .31 and GitHub creation availability. CC BY 4.0.",
+    "Typhoon": "Offline transducer actual Thai CPU test passed; local package retained; additional OpenTyphoon conditions not resolved for redistribution. Source builder release pending compatible Nori .31 and GitHub creation availability. Not true streaming."
   }
 }

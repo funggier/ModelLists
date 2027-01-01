@@ -12,18 +12,21 @@
       "repository": "Model-STT-ONNX-PathummaFastConformerRNNTINT8",
       "repository_path": "../Model-STT-ONNX-PathummaFastConformerRNNTINT8",
       "public_repository_url": null,
-      "repository_revision": "c0cd5cf17ba0eb43286052005264a07de2de8576",
+      "repository_revision": "f4071eefcdc653ed5887b1651a1fa93ae03a9360",
       "kind": "stt",
       "provider": "LocalONNX",
       "runtime": {
-        "proposed_adapter": "pathumma-offline-rnnt-int8-proposed",
-        "mode": "offline greedy RNN-T; not true streaming",
-        "note": "ONNX Runtime, numpy-equivalent log-mel frontend and filterbank, encoder INT8 and FP32 decoder_joint, SentencePiece tokenizer. Reference stt.py/export.py belong to converter, not executable in Nori data package; no runtime compatibility claim."
+        "provider": "localonnx",
+        "adapter": "pathumma-rnnt-offline-v1",
+        "model": "assets/onnx/encoder_int8.onnx",
+        "decoder": "assets/onnx/decoder_joint.onnx",
+        "filterbank": "assets/mel_fb.npy",
+        "tokenizer": "assets/tokenizer.model"
       },
       "package": {
         "id": "pathumma-fastconformer-rnnt-int8",
         "kind": "stt",
-        "version": "0.1.0-candidate",
+        "version": "1.0.0",
         "title": "Pathumma FastConformer RNNT Large INT8",
         "languages": [
           "th"
@@ -33,22 +36,32 @@
       "rights": {
         "spdx": "CC-BY-4.0",
         "url": "https://creativecommons.org/licenses/by/4.0/",
-        "attribution": "NECTEC / Pathumma STT FastConformer RNNT Large (Wayupuk Sommuang, Siwakorn Kaewwichai, Sakson Bunta, Pattara Tipaksorn); chanasia conversion to INT8 ONNX.",
+        "attribution": "NECTEC / Pathumma STT FastConformer RNNT Large (Wayupuk Sommuang, Siwakorn Kaewwichai, Sakson Bunta, Pattara Tipaksorn); chanasia conversion to INT8 ONNX. NVIDIA FastConformer Transducer Large (en) base model, CC BY 4.0.",
         "source": "https://huggingface.co/chanasia/Pathumma-stt-th-fastconformer-rnnt-large-int8/tree/6efbcc3d355a3e1b5170ddcce8843382d51a2ca2",
-        "review_status": "review_required",
-        "usage": "review-required"
+        "review_status": "verified",
+        "usage": "commercial-allowed"
       },
-      "review_note": "Original model card Thai/English; selected conversion card only declares Thai. No code-switching/English capability verified. Review NECTEC model rights and original NVIDIA model obligations.",
-      "status": "adapter-pending",
-      "artifact_status": "staged-verified",
-      "installable": false,
-      "expected_input_size_bytes": 198723550,
-      "archive": null,
-      "metadata_path": "../Model-STT-ONNX-PathummaFastConformerRNNTINT8/candidate.json",
+      "review_note": "https://creativecommons.org/licenses/by/4.0/ No graph weights changed by this packaging. Runtime code lives separately in Nori. Exact graph and model metadata pins in source.json; original and converter cards in evidence. https://huggingface.co/chanasia/Pathumma-stt-th-fastconformer-rnnt-large-int8/tree/6efbcc3d355a3e1b5170ddcce8843382d51a2ca2 https://huggingface.co/nectec/Pathumma-stt-th-fastconformer-rnnt-large/tree/c9074ec12890932fe8bfe2e0380b52612201a596 Base: NVIDIA FastConformer Transducer Large (en), CC BY 4.0: https://huggingface.co/nvidia/stt_en_fastconformer_transducer_large",
+      "status": "prepared-local",
+      "installable": true,
+      "inference_tested": true,
+      "archive": {
+        "path": "../Model-STT-ONNX-PathummaFastConformerRNNTINT8/dist/Model-STT-ONNX-PathummaFastConformerRNNTINT8-v1.0.0.onnxmodel",
+        "sha256": "99113c9c1022b4f339aacee0b521241af359530e7ed34a7926e3bbaa3e8b7fa3",
+        "size_bytes": 198743874,
+        "format": "nori.model-package",
+        "format_version": 1,
+        "payload_files": 6,
+        "local_present": true
+      },
+      "metadata_path": "../Model-STT-ONNX-PathummaFastConformerRNNTINT8/release.json",
+      "compatibility": "Requires Nori v0.47.31 (release pending).",
       "public_release_url": null,
       "public_asset_url": null,
+      "public_builder_asset_url": null,
+      "public_asset_sha256": null,
       "publication_status": "not-published",
-      "publication_review": "Adapter pending; input assets verified, CC BY 4.0 declaration; verify base model obligations before redistribution."
+      "publication_review": "Offline RNNT adapter real Thai CPU test passed; local data package prepared; public release pending compatible Nori .31 and GitHub creation availability. CC BY 4.0."
     },
     {
       "repository": "Model-STT-ONNX-PaxaPoopeyASR",
@@ -83,37 +96,47 @@
         "usage": "review-required"
       },
       "review_note": "User-authorized gated import; original CC BY-SA 4.0 model and Apache-2.0 inference-code license/NOTICE preserved, no public redistribution. All five payloads match official pinned source; inference has not been tested.",
-      "status": "prepared-local-gated",
+      "status": "published-installable",
       "archive": {
         "path": "../Model-STT-ONNX-PaxaPoopeyASR/dist/Model-STT-ONNX-PaxaPoopeyASR-v1.0.0.onnxmodel",
         "sha256": "f5d5ab63f2235eff24c15140737b82407e48b509e3c0be1499b8669796f5fba8",
         "size_bytes": 51396533,
         "format": "nori.model-package",
         "format_version": 1,
-        "payload_files": 5
+        "payload_files": 5,
+        "local_present": true
       },
       "metadata_path": "../Model-STT-ONNX-PaxaPoopeyASR/release.json",
       "public_release_url": "https://github.com/funggier/Model-STT-ONNX-PaxaPoopeyASR/releases/tag/v1.0.0",
       "public_asset_url": "https://github.com/funggier/Model-STT-ONNX-PaxaPoopeyASR/releases/download/v1.0.0/Model-STT-ONNX-PaxaPoopeyASR-v1.0.0.onnxmodel",
+      "public_builder_asset_url": null,
+      "public_asset_sha256": "f5d5ab63f2235eff24c15140737b82407e48b509e3c0be1499b8669796f5fba8",
       "publication_status": "package-published",
-      "publication_review": "Public release verified, data-only package rights reviewed against exact CC BY-SA 4.0 model license/NOTICE and upstream permitted sharing. Attribution, change disclosure and ShareAlike apply. No executable/runtime; native Nori Thai and English tests passed. Unauthenticated download SHA-256 matches exact verified local asset."
+      "publication_review": "Public release verified, data-only package rights reviewed against exact CC BY-SA 4.0 model license/NOTICE and upstream permitted sharing. Attribution, change disclosure and ShareAlike apply. No executable/runtime; native Nori Thai and English tests passed. Unauthenticated download SHA-256 matches exact verified local asset.",
+      "installable": true,
+      "inference_tested": true,
+      "qualification": "Actual Nori v0.47.28 CPU Thai and English dictation; exact public archive SHA verified.",
+      "compatibility": "Nori v0.47.28 or newer; whole-clip dictation."
     },
     {
       "repository": "Model-STT-ONNX-TyphoonASRRealtimeINT8",
       "repository_path": "../Model-STT-ONNX-TyphoonASRRealtimeINT8",
       "public_repository_url": null,
-      "repository_revision": "414d61d8488919cdaf5d102d8d5b78542a71fd85",
+      "repository_revision": "3d4021f033a10b217a5daaa353b8341204dab484",
       "kind": "stt",
       "provider": "LocalONNX",
       "runtime": {
-        "proposed_adapter": "sherpa-onnx-nemo-transducer-offline-proposed",
-        "mode": "offline transducer; utterance-level fast transcription, not genuine streaming",
-        "note": "sherpa-onnx OfflineRecognizer.from_transducer, nemo_transducer, encoder/decoder/joiner/tokens, 16kHz mono. Excludes optional silero VAD asset because it needs separate licensing review. For genuine continuous voice use a separate online adapter (Typhoon Streaming Nemotron 0.6B INT8 560ms, OpenMDW-1.1 NVIDIA restrictions, ~685 MB) or Paxa dedicated streaming graph after authorized download."
+        "provider": "localonnx",
+        "adapter": "typhoon-nemo-transducer-offline-v1",
+        "model": "assets/encoder.int8.onnx",
+        "decoder": "assets/decoder.int8.onnx",
+        "joiner": "assets/joiner.int8.onnx",
+        "tokenizer": "assets/tokens.txt"
       },
       "package": {
         "id": "typhoon-asr-realtime-int8-offline",
         "kind": "stt",
-        "version": "0.1.0-candidate",
+        "version": "1.0.0",
         "title": "Typhoon ASR Real-Time 115M INT8 (offline conversion)",
         "languages": [
           "th"
@@ -128,35 +151,47 @@
         "review_status": "review_required",
         "usage": "review-required"
       },
-      "review_note": "Official model card additionally requires OpenTyphoon Terms https://opentyphoon.ai/tac and acknowledges Privacy Notice https://opentyphoon.ai/privacy. Assess these conditions and NVIDIA base model rights before use/redistribution.",
-      "status": "adapter-pending",
-      "artifact_status": "staged-verified",
-      "installable": false,
-      "expected_input_size_bytes": 137827644,
-      "archive": null,
-      "metadata_path": "../Model-STT-ONNX-TyphoonASRRealtimeINT8/candidate.json",
+      "review_note": "https://creativecommons.org/licenses/by/4.0/ No graph weights changed by this packaging. Runtime code lives separately in Nori. Exact graph and model metadata pins in source.json; original and converter cards in evidence. https://huggingface.co/juti-ai/typhoon-asr-realtime-onnx/tree/787f2fc8dc9b1842f0e1d13f4d8ba38c8a220733 https://huggingface.co/typhoon-ai/typhoon-asr-realtime/tree/2c58a30ba9a3bf92d095a5df91bec6996f04c3a1 Base: NVIDIA FastConformer Transducer Large (en), CC BY 4.0: https://huggingface.co/nvidia/stt_en_fastconformer_transducer_large LOCAL BUILD ONLY. No public model weight redistribution by this project. Original model card additionally requires https://opentyphoon.ai/tac and https://opentyphoon.ai/privacy ; CC BY declaration does not resolve these additional contractual conditions. Obtain and use inputs only if independently authorized. No commercial-use claim.",
+      "status": "prepared-local",
+      "installable": true,
+      "inference_tested": true,
+      "archive": {
+        "path": "../Model-STT-ONNX-TyphoonASRRealtimeINT8/dist/Model-STT-ONNX-TyphoonASRRealtimeINT8-v1.0.0.onnxmodel",
+        "sha256": "5c503733e99f018bfc8bd336c37be1c610a9f99435518faef08d39b09086b777",
+        "size_bytes": 137848145,
+        "format": "nori.model-package",
+        "format_version": 1,
+        "payload_files": 6,
+        "local_present": true
+      },
+      "metadata_path": "../Model-STT-ONNX-TyphoonASRRealtimeINT8/release.json",
+      "compatibility": "Requires Nori v0.47.31 (release pending).",
       "public_release_url": null,
       "public_asset_url": null,
+      "public_builder_asset_url": null,
+      "public_asset_sha256": null,
       "publication_status": "not-published",
-      "publication_review": "Adapter pending; input assets verified, CC BY 4.0 declaration plus OpenTyphoon terms/privacy and NVIDIA base obligations; not true streaming."
+      "publication_review": "Offline transducer actual Thai CPU test passed; local package retained; additional OpenTyphoon conditions not resolved for redistribution. Source builder release pending compatible Nori .31 and GitHub creation availability. Not true streaming."
     },
     {
       "repository": "Model-STT-ONNX-VISAIOpenSpeechFlashINT8",
       "repository_path": "../Model-STT-ONNX-VISAIOpenSpeechFlashINT8",
       "public_repository_url": null,
-      "repository_revision": "14a156cb196d3d227de27daaa0f36ac272fad2dc",
+      "repository_revision": "ae6e55c251c85d50c0a11752b2e4d804db07b298",
       "kind": "stt",
       "provider": "LocalONNX",
       "runtime": {
-        "proposed_adapter": "visai-offline-ctc-attention-proposed",
-        "mode": "offline-ctc/attention; Flash greedy CTC, Normal decoder. Not streaming.",
-        "note": "ONNX Runtime CPU graph interface, 80-bin log-mel 25ms window/10ms hop, normalization, SentencePiece unigram, CTC output and optional separate cross-KV/decoder loop; exact original spec and mel stats. Original source revision has no config.json; no mix with newer revisions. Core adapter API/fixture pending."
+        "provider": "localonnx",
+        "adapter": "visai-openspeech-ctc-offline-v1",
+        "model": "assets/encoder5.int8.onnx",
+        "spec": "assets/spec.json",
+        "tokenizer": "assets/tokenizer.model"
       },
       "package": {
         "id": "visai-openspeech-flash-int8",
         "kind": "stt",
-        "version": "0.1.0-candidate",
-        "title": "VISAI OpenSpeech Offline Flash / Normal INT8",
+        "version": "1.0.0",
+        "title": "VISAI OpenSpeech Offline Flash INT8",
         "languages": [
           "th",
           "en",
@@ -167,22 +202,32 @@
       "rights": {
         "spdx": "CC-BY-SA-4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "attribution": "VISAI OpenSpeech by VISAI AI; dynamic INT8 conversion by ohmeet-com, no retraining. Source graph formats unchanged except quantization described by converter.",
+        "attribution": "VISAI OpenSpeech by VISAI AI; quantized conversion by ohmeet-com. Repackaged unchanged under CC BY-SA 4.0. Flash CTC only.",
         "source": "https://huggingface.co/ohmeet-com/visai-openspeech-offline-flash-onnx-int8/tree/fbadff1b28029baf4715a5f79da3aef180d83647",
-        "review_status": "review_required",
-        "usage": "review-required"
+        "review_status": "verified",
+        "usage": "commercial-allowed"
       },
-      "review_note": "ShareAlike and attribution obligations apply; original model is research preview. Do not assume deployment rights beyond actual terms.",
-      "status": "adapter-pending",
-      "artifact_status": "staged-verified",
-      "installable": false,
-      "expected_input_size_bytes": 427601098,
-      "archive": null,
-      "metadata_path": "../Model-STT-ONNX-VISAIOpenSpeechFlashINT8/candidate.json",
+      "review_note": "https://creativecommons.org/licenses/by-sa/4.0/ No graph weights changed by this packaging. Runtime code lives separately in Nori. Exact graph and model metadata pins in source.json; original and converter cards in evidence. https://huggingface.co/ohmeet-com/visai-openspeech-offline-flash-onnx-int8/tree/fbadff1b28029baf4715a5f79da3aef180d83647 https://huggingface.co/VISAI-AI/visai-openspeech-offline-flash-preview/tree/60b38667eb8ba881d532c18037aa3228a5f82e85 Powered by VISAI OpenSpeech. Source preview, ShareAlike obligations apply to derivatives. Only encoder greedy CTC Flash path included, no Normal attention decoder or streaming.",
+      "status": "prepared-local",
+      "installable": true,
+      "inference_tested": true,
+      "archive": {
+        "path": "../Model-STT-ONNX-VISAIOpenSpeechFlashINT8/dist/Model-STT-ONNX-VISAIOpenSpeechFlashINT8-v1.0.0.onnxmodel",
+        "sha256": "1ad5e9163ee3c73aefa28047e3dbf843f5e2155f61d83acc0661d3e64c9ebef6",
+        "size_bytes": 270512538,
+        "format": "nori.model-package",
+        "format_version": 1,
+        "payload_files": 5,
+        "local_present": true
+      },
+      "metadata_path": "../Model-STT-ONNX-VISAIOpenSpeechFlashINT8/release.json",
+      "compatibility": "Requires Nori v0.47.31 (release pending).",
       "public_release_url": null,
       "public_asset_url": null,
+      "public_builder_asset_url": null,
+      "public_asset_sha256": null,
       "publication_status": "not-published",
-      "publication_review": "Adapter pending; input assets verified, original CC BY-SA attribution/sharealike requirements; no installable model package."
+      "publication_review": "Offline Flash CTC adapter real Thai CPU test passed; local data package prepared; public release pending compatible Nori .31 and GitHub creation availability. CC BY-SA 4.0."
     },
     {
       "repository": "Model-STT-ONNX-VISAIOpenSpeechStreamingINT8",
@@ -220,7 +265,7 @@
         "usage": "commercial-allowed"
       },
       "review_note": "Public CC BY-SA 4.0 source and derivative exact pins verified. Data-only CTC streaming package; native Windows CPU verified actual Thai partial before end, RTF and resident reuse. Requires Nori v0.47.30 streaming adapter; no claim of universal perfect accuracy.",
-      "status": "prepared-local",
+      "status": "published-installable",
       "installable": true,
       "inference_tested": true,
       "archive": {
@@ -229,21 +274,26 @@
         "size_bytes": 182642326,
         "format": "nori.model-package",
         "format_version": 1,
-        "payload_files": 6
+        "payload_files": 6,
+        "local_present": true
       },
       "metadata_path": "../Model-STT-ONNX-VISAIOpenSpeechStreamingINT8/release.json",
-      "compatibility": "Nori v0.47.30 or newer; Live Voice, not whole-clip dictation.",
+      "compatibility": "Nori v0.47.30 or newer; Live Voice streaming only, not whole-clip dictation.",
       "public_release_url": "https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8/releases/tag/v1.0.0",
       "public_asset_url": "https://github.com/funggier/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8/releases/download/v1.0.0/Model-STT-ONNX-VISAIOpenSpeechStreamingINT8-v1.0.0.onnxmodel",
+      "public_builder_asset_url": null,
+      "public_asset_sha256": "7e404b2b8a60cab6b37c81a033d32d82d2e578e89412f39eef82dedeba6e05a9",
       "publication_status": "package-published",
-      "publication_review": "Verified public CC BY-SA 4.0 source and quantized derivative, exact pins and original attribution/license. Data-only model asset digest and size verified after publishing. Native CPU and real Chromium Thai Live Voice tested; requires Nori v0.47.30 or newer. Offline VISAI model remains adapter-pending."
+      "publication_review": "Verified public CC BY-SA 4.0 source and quantized derivative, exact pins and original attribution/license. Data-only model asset digest and size verified after publishing. Native CPU and real Chromium Thai Live Voice tested; requires Nori v0.47.30 or newer. Offline VISAI model remains adapter-pending.",
+      "qualification": "Actual native CPU and Chromium Thai Live Voice; exact public archive SHA verified."
     },
     {
       "repository": "Model-STT-Python-WhisperBase",
       "repository_path": "../Model-STT-Python-WhisperBase",
-      "public_repository_url": null,
-      "repository_revision": "f4e5ff06dd3b0184b816279196dd4e15f99a8f58",
+      "public_repository_url": "https://github.com/funggier/Model-STT-Python-WhisperBase",
+      "repository_revision": "9242cf876cc83624334f34fc31943c6a3bc6a069",
       "kind": "stt",
+      "inference_tested": true,
       "provider": "LocalPython",
       "runtime": {
         "python": "3.11",
@@ -374,20 +424,26 @@
         "size_bytes": 222177051,
         "format": "voxweavetts.model-package",
         "format_version": 4,
-        "payload_files": 32
+        "payload_files": 32,
+        "local_present": true
       },
       "metadata_path": "../Model-STT-Python-WhisperBase/release.json",
-      "public_release_url": null,
+      "public_release_url": "https://github.com/funggier/Model-STT-Python-WhisperBase/releases/tag/v1.0.0",
       "public_asset_url": null,
-      "publication_status": "not-published",
-      "publication_review": "Bundle has unresolved native FFmpeg/PyAV corresponding-source/third-party notice and wheel license obligations; extracted worker source rights are not independently licensed for release."
+      "public_builder_asset_url": "https://github.com/funggier/Model-STT-Python-WhisperBase/releases/download/v1.0.0/Model-STT-Python-WhisperBase-SourceBuilder-v1.0.0.zip",
+      "public_asset_sha256": null,
+      "publication_status": "builder-published",
+      "publication_review": "Source builder with exact official upstream model and 24 pinned wheels; binary runtime redistribution obligations unresolved. No model weights or wheels included. Original ready local package retained.",
+      "qualification": "Nori v0.47.30 actual install, English and Thai CPU transcribe (3.49 / 2.89 s), uninstall. Exact CI 53144532554 PASS; downloaded builder ZIP verified.",
+      "compatibility": "Nori v0.47.30 or newer."
     },
     {
       "repository": "Model-STT-Python-WhisperLargeV3Turbo",
       "repository_path": "../Model-STT-Python-WhisperLargeV3Turbo",
       "public_repository_url": null,
-      "repository_revision": "b808680f5b0d0e87de0fc3e5297d9c09b0d01450",
+      "repository_revision": "5b80cbc6ec085e5c34e8bac44a5d75093d50bea8",
       "kind": "stt",
+      "inference_tested": true,
       "provider": "LocalPython",
       "runtime": {
         "python": "3.11",
@@ -519,20 +575,24 @@
         "size_bytes": 1581183291,
         "format": "voxweavetts.model-package",
         "format_version": 4,
-        "payload_files": 33
+        "payload_files": 33,
+        "local_present": true
       },
       "metadata_path": "../Model-STT-Python-WhisperLargeV3Turbo/release.json",
       "public_release_url": null,
       "public_asset_url": null,
+      "public_builder_asset_url": null,
+      "public_asset_sha256": null,
       "publication_status": "not-published",
-      "publication_review": "Bundle has unresolved native FFmpeg/PyAV corresponding-source/third-party notice and wheel license obligations; extracted worker source rights are not independently licensed for release."
+      "publication_review": "Whisper model MIT; actual CPU tests on all five. Public source builders avoid bundling native FFmpeg/PyAV and other binaries whose redistribution terms are not resolved; LargeV3Turbo GitHub creation rate-limited, local tested package retained."
     },
     {
       "repository": "Model-STT-Python-WhisperMedium",
       "repository_path": "../Model-STT-Python-WhisperMedium",
-      "public_repository_url": null,
-      "repository_revision": "97d9081c77b69a07fee9fba8e86d8c30d975f15d",
+      "public_repository_url": "https://github.com/funggier/Model-STT-Python-WhisperMedium",
+      "repository_revision": "0f60d2bdfab86664a0c7e1ad4a48a3c5237979e8",
       "kind": "stt",
+      "inference_tested": true,
       "provider": "LocalPython",
       "runtime": {
         "python": "3.11",
@@ -663,20 +723,26 @@
         "size_bytes": 1502432460,
         "format": "voxweavetts.model-package",
         "format_version": 4,
-        "payload_files": 32
+        "payload_files": 32,
+        "local_present": true
       },
       "metadata_path": "../Model-STT-Python-WhisperMedium/release.json",
-      "public_release_url": null,
+      "public_release_url": "https://github.com/funggier/Model-STT-Python-WhisperMedium/releases/tag/v1.0.0",
       "public_asset_url": null,
-      "publication_status": "not-published",
-      "publication_review": "Bundle has unresolved native FFmpeg/PyAV corresponding-source/third-party notice and wheel license obligations; extracted worker source rights are not independently licensed for release."
+      "public_builder_asset_url": "https://github.com/funggier/Model-STT-Python-WhisperMedium/releases/download/v1.0.0/Model-STT-Python-WhisperMedium-SourceBuilder-v1.0.0.zip",
+      "public_asset_sha256": null,
+      "publication_status": "builder-published",
+      "publication_review": "Source builder with exact official upstream model and 24 pinned wheels; binary runtime redistribution obligations unresolved. No model weights or wheels included. Original ready local package retained.",
+      "qualification": "Nori v0.47.30 actual install, English and Thai CPU transcribe (17.10 / 11.49 s), uninstall. Exact CI 53144582046 PASS; downloaded builder ZIP verified.",
+      "compatibility": "Nori v0.47.30 or newer."
     },
     {
       "repository": "Model-STT-Python-WhisperSmall",
       "repository_path": "../Model-STT-Python-WhisperSmall",
-      "public_repository_url": null,
-      "repository_revision": "43fcd6011ba2838a92369313a907f7c3d89cb9ae",
+      "public_repository_url": "https://github.com/funggier/Model-STT-Python-WhisperSmall",
+      "repository_revision": "378cb41399407fb809f3e465527a4eb952cecd06",
       "kind": "stt",
+      "inference_tested": true,
       "provider": "LocalPython",
       "runtime": {
         "python": "3.11",
@@ -807,20 +873,26 @@
         "size_bytes": 535296792,
         "format": "voxweavetts.model-package",
         "format_version": 4,
-        "payload_files": 32
+        "payload_files": 32,
+        "local_present": true
       },
       "metadata_path": "../Model-STT-Python-WhisperSmall/release.json",
-      "public_release_url": null,
+      "public_release_url": "https://github.com/funggier/Model-STT-Python-WhisperSmall/releases/tag/v1.0.0",
       "public_asset_url": null,
-      "publication_status": "not-published",
-      "publication_review": "Bundle has unresolved native FFmpeg/PyAV corresponding-source/third-party notice and wheel license obligations; extracted worker source rights are not independently licensed for release."
+      "public_builder_asset_url": "https://github.com/funggier/Model-STT-Python-WhisperSmall/releases/download/v1.0.0/Model-STT-Python-WhisperSmall-SourceBuilder-v1.0.0.zip",
+      "public_asset_sha256": null,
+      "publication_status": "builder-published",
+      "publication_review": "Source builder with exact official upstream model and 24 pinned wheels; binary runtime redistribution obligations unresolved. No model weights or wheels included. Original ready local package retained.",
+      "qualification": "Nori v0.47.30 actual install, English and Thai CPU transcribe (7.19 / 5.12 s), uninstall. Exact CI 53144561097 PASS; downloaded builder ZIP verified.",
+      "compatibility": "Nori v0.47.30 or newer."
     },
     {
       "repository": "Model-STT-Python-WhisperTiny",
       "repository_path": "../Model-STT-Python-WhisperTiny",
-      "public_repository_url": null,
-      "repository_revision": "c510c6e3ba8132ae4fca13e1a2c4e8072868c02c",
+      "public_repository_url": "https://github.com/funggier/Model-STT-Python-WhisperTiny",
+      "repository_revision": "a66790936642e998d3da489272e344542ef55200",
       "kind": "stt",
+      "inference_tested": true,
       "provider": "LocalPython",
       "runtime": {
         "python": "3.11",
@@ -951,20 +1023,26 @@
         "size_bytes": 158764115,
         "format": "voxweavetts.model-package",
         "format_version": 4,
-        "payload_files": 32
+        "payload_files": 32,
+        "local_present": true
       },
       "metadata_path": "../Model-STT-Python-WhisperTiny/release.json",
-      "public_release_url": null,
+      "public_release_url": "https://github.com/funggier/Model-STT-Python-WhisperTiny/releases/tag/v1.0.3",
       "public_asset_url": null,
-      "publication_status": "not-published",
-      "publication_review": "Bundle has unresolved native FFmpeg/PyAV corresponding-source/third-party notice and wheel license obligations; extracted worker source rights are not independently licensed for release."
+      "public_builder_asset_url": "https://github.com/funggier/Model-STT-Python-WhisperTiny/releases/download/v1.0.3/Model-STT-Python-WhisperTiny-SourceBuilder-v1.0.3.zip",
+      "public_asset_sha256": null,
+      "publication_status": "builder-published",
+      "publication_review": "Source builder with exact official upstream model and 24 pinned wheels; binary runtime redistribution obligations unresolved. No model weights or wheels included. Original ready local package retained.",
+      "qualification": "Nori v0.47.30 actual install, English and Thai CPU transcribe (2.83 / 2.33 s), uninstall. Exact CI 53144497318 PASS; downloaded builder ZIP verified.",
+      "compatibility": "Nori v0.47.30 or newer."
     },
     {
       "repository": "Model-TTS-Python-FastThaiG2PThaiSom",
       "repository_path": "../Model-TTS-Python-FastThaiG2PThaiSom",
-      "public_repository_url": null,
-      "repository_revision": "e2fd823102ea53ccf990f45dd934430dcdfbde2b",
+      "public_repository_url": "https://github.com/funggier/Model-TTS-Python-FastThaiG2PThaiSom",
+      "repository_revision": "4fcafff8feb9677bbd72acc8e84d761121228357",
       "kind": "tts",
+      "inference_tested": true,
       "provider": "LocalPython",
       "runtime": {
         "python": "3.11",
@@ -998,20 +1076,26 @@
         "size_bytes": 373523114,
         "format": "voxweavetts.model-package",
         "format_version": 4,
-        "payload_files": 76
+        "payload_files": 76,
+        "local_present": true
       },
       "metadata_path": "../Model-TTS-Python-FastThaiG2PThaiSom/release.json",
-      "public_release_url": null,
+      "public_release_url": "https://github.com/funggier/Model-TTS-Python-FastThaiG2PThaiSom/releases/tag/v0.3.0",
       "public_asset_url": null,
-      "publication_status": "not-published",
-      "publication_review": "Model code declares Apache-2.0; exact Som voice/model/training rights and native/GPL obligations unresolved."
+      "public_builder_asset_url": "https://github.com/funggier/Model-TTS-Python-FastThaiG2PThaiSom/releases/download/v0.3.0/Model-TTS-Python-FastThaiG2PThaiSom-v0.3.0-source-builder.zip",
+      "public_asset_sha256": null,
+      "publication_status": "builder-published",
+      "publication_review": "Pinned upstream source builder; 28/28 downloaded inputs, actual offline rebuild 76 payload files. Native binary redistribution unclear; no weights or wheels included. Keep original ready local package.",
+      "qualification": "Nori v0.47.30 actual install, Thai CPU synthesis 24 kHz, 3.24 s, uninstall. Exact CI 53144108380 PASS.",
+      "compatibility": "Nori v0.47.30 or newer."
     },
     {
       "repository": "Model-TTS-Python-KokoroMultilingualINT8",
       "repository_path": "../Model-TTS-Python-KokoroMultilingualINT8",
-      "public_repository_url": null,
-      "repository_revision": "7a126df005431db2b18cf9264bc0d099bde5f714",
+      "public_repository_url": "https://github.com/funggier/Model-TTS-Python-KokoroMultilingualINT8",
+      "repository_revision": "d444c431dcf1a9d353377d9c16e2e74761bb8fdf",
       "kind": "tts",
+      "inference_tested": true,
       "provider": "LocalPython",
       "runtime": {
         "python": "3.11",
@@ -1050,20 +1134,26 @@
         "size_bytes": 223580072,
         "format": "voxweavetts.model-package",
         "format_version": 4,
-        "payload_files": 91
+        "payload_files": 91,
+        "local_present": true
       },
       "metadata_path": "../Model-TTS-Python-KokoroMultilingualINT8/release.json",
-      "public_release_url": null,
+      "public_release_url": "https://github.com/funggier/Model-TTS-Python-KokoroMultilingualINT8/releases/tag/v1.0.0",
       "public_asset_url": null,
-      "publication_status": "not-published",
-      "publication_review": "Original rights hold, voice/model rights unresolved and GPL/LGPL/eSpeak-NG source obligations must be verified."
+      "public_builder_asset_url": "https://github.com/funggier/Model-TTS-Python-KokoroMultilingualINT8/releases/download/v1.0.0/Model-TTS-Python-KokoroMultilingualINT8-v1.0.0-source-builder.zip",
+      "public_asset_sha256": null,
+      "publication_status": "builder-published",
+      "publication_review": "Source builder requires separately authorized original/inputs; only 30/35 upstream links matched, 5 manually required including exact wheels and eSpeak source. No weights or wheels redistributed. Preserve ready local package.",
+      "qualification": "Nori v0.47.30 actual install and CPU synthesis EN/ES/FR/HI/IT/JA/PT, 24 kHz PCM, uninstall. Exact original rebuild 91 payload files, CI 53144126175 PASS.",
+      "compatibility": "Nori v0.47.30 or newer."
     },
     {
       "repository": "Model-TTS-Python-MakHamParadee",
       "repository_path": "../Model-TTS-Python-MakHamParadee",
-      "public_repository_url": null,
-      "repository_revision": "2aa8a2fd1a8e7e37342239e326a9d61c8d599594",
+      "public_repository_url": "https://github.com/funggier/Model-TTS-Python-MakHamParadee",
+      "repository_revision": "22e61af1639ca8c352de663c1c0979b61e0b599b",
       "kind": "tts",
+      "inference_tested": true,
       "provider": "LocalPython",
       "runtime": {
         "python": "3.11",
@@ -1097,19 +1187,24 @@
         "size_bytes": 79174127,
         "format": "voxweavetts.model-package",
         "format_version": 4,
-        "payload_files": 74
+        "payload_files": 74,
+        "local_present": true
       },
       "metadata_path": "../Model-TTS-Python-MakHamParadee/release.json",
-      "public_release_url": null,
+      "public_release_url": "https://github.com/funggier/Model-TTS-Python-MakHamParadee/releases/tag/v1.0.0",
       "public_asset_url": null,
-      "publication_status": "not-published",
-      "publication_review": "Model declares Apache-2.0; training/voice attribution plus native dependency and wheel/source obligations still require review."
+      "public_builder_asset_url": "https://github.com/funggier/Model-TTS-Python-MakHamParadee/releases/download/v1.0.0/Model-TTS-Python-MakHamParadee-v1.0.0-source-builder.zip",
+      "public_asset_sha256": null,
+      "publication_status": "builder-published",
+      "publication_review": "Source builder with 27/27 pinned publisher inputs; exact payload independently rebuilt. No native weights/wheels redistributed; keep local ready package.",
+      "qualification": "Nori v0.47.30 actual install, Thai CPU synthesis 24 kHz, 3.675 s, uninstall. Commit 22e61af1639ca8c352de663c1c0979b61e0b599b; CI 53144148128 PASS.",
+      "compatibility": "Nori v0.47.30 or newer."
     },
     {
       "repository": "Model-TTS-Python-MeloChineseONNX",
       "repository_path": "../Model-TTS-Python-MeloChineseONNX",
-      "public_repository_url": null,
-      "repository_revision": "1fe4469424fd2eb9b6c667b8a01f9d514315790e",
+      "public_repository_url": "https://github.com/funggier/Model-TTS-Python-MeloChineseONNX",
+      "repository_revision": "7a2037cfadbdb9e8e3c910d5250a6127eed7f0e8",
       "kind": "tts",
       "provider": "LocalPython",
       "runtime": {
@@ -1143,19 +1238,25 @@
         "size_bytes": 191050348,
         "format": "voxweavetts.model-package",
         "format_version": 4,
-        "payload_files": 21
+        "payload_files": 21,
+        "local_present": true
       },
       "metadata_path": "../Model-TTS-Python-MeloChineseONNX/release.json",
-      "public_release_url": null,
+      "public_release_url": "https://github.com/funggier/Model-TTS-Python-MeloChineseONNX/releases/tag/v1.0.0",
       "public_asset_url": null,
-      "publication_status": "not-published",
-      "publication_review": "Model card MIT; bundled native sherpa/ONNX Runtime provenance and missing wheel notices plus model/voice review pending."
+      "public_builder_asset_url": "https://github.com/funggier/Model-TTS-Python-MeloChineseONNX/releases/download/v1.0.0/Model-TTS-Python-MeloChineseONNX-v1.0.0-source-builder.zip",
+      "public_asset_sha256": null,
+      "publication_status": "builder-published",
+      "publication_review": "MIT upstream model; source builder excludes weights/native binary wheels due to unresolved runtime redistribution obligations. Preserve original locally verified installable package.",
+      "inference_tested": true,
+      "qualification": "Nori v0.47.30 actual install, Mandarin CPU synthesis 44.1 kHz, 2.17 s, uninstall. Exact release commit 7a2037cfadbdb9e8e3c910d5250a6127eed7f0e8; CI 53143928000 PASS.",
+      "compatibility": "Nori v0.47.30 or newer."
     },
     {
       "repository": "Model-TTS-Python-Supertonic3MultilingualINT8",
       "repository_path": "../Model-TTS-Python-Supertonic3MultilingualINT8",
-      "public_repository_url": null,
-      "repository_revision": "eade2609deedac89c5308c8d1313d1732cbe9d2d",
+      "public_repository_url": "https://github.com/funggier/Model-TTS-Python-Supertonic3MultilingualINT8",
+      "repository_revision": "a353628dda09294700b5a8dea1f0e7a07e7989f3",
       "kind": "tts",
       "provider": "LocalPython",
       "runtime": {
@@ -1219,19 +1320,25 @@
         "size_bytes": 155617179,
         "format": "voxweavetts.model-package",
         "format_version": 4,
-        "payload_files": 26
+        "payload_files": 26,
+        "local_present": true
       },
       "metadata_path": "../Model-TTS-Python-Supertonic3MultilingualINT8/release.json",
-      "public_release_url": null,
+      "public_release_url": "https://github.com/funggier/Model-TTS-Python-Supertonic3MultilingualINT8/releases/tag/v1.0.0",
       "public_asset_url": null,
-      "publication_status": "not-published",
-      "publication_review": "OpenRAIL-M use restrictions; bundled native runtime obligations and release clearance pending."
+      "public_builder_asset_url": "https://github.com/funggier/Model-TTS-Python-Supertonic3MultilingualINT8/releases/download/v1.0.0/Model-TTS-Python-Supertonic3MultilingualINT8-v1.0.0-source-builder.zip",
+      "public_asset_sha256": null,
+      "publication_status": "builder-published",
+      "publication_review": "OpenRAIL-M use restrictions; native/runtime redistribution unresolved; builder excludes weights and wheels. Local ready archive retained.",
+      "inference_tested": true,
+      "qualification": "Nori v0.47.30 actual install, English CPU synthesis 44.1 kHz, 2.56 s, uninstall. Exact commit a353628dda09294700b5a8dea1f0e7a07e7989f3; CI 53143949131 PASS.",
+      "compatibility": "Nori v0.47.30 or newer."
     },
     {
       "repository": "Model-TTS-Python-WayuPaxaEdgeNC",
       "repository_path": "../Model-TTS-Python-WayuPaxaEdgeNC",
-      "public_repository_url": null,
-      "repository_revision": "e01632dd3ff0cfc58fb3cae16597b0ec544c8c30",
+      "public_repository_url": "https://github.com/funggier/Model-TTS-Python-WayuPaxaEdgeNC",
+      "repository_revision": "09019cf182d252cb2192cea0df17440bf58c22a4",
       "kind": "tts",
       "provider": "LocalPython",
       "runtime": {
@@ -1266,13 +1373,19 @@
         "size_bytes": 830117624,
         "format": "voxweavetts.model-package",
         "format_version": 4,
-        "payload_files": 281
+        "payload_files": 281,
+        "local_present": true
       },
       "metadata_path": "../Model-TTS-Python-WayuPaxaEdgeNC/release.json",
-      "public_release_url": null,
+      "public_release_url": "https://github.com/funggier/Model-TTS-Python-WayuPaxaEdgeNC/releases/tag/v1.0.0",
       "public_asset_url": null,
-      "publication_status": "not-published",
-      "publication_review": "CC BY-NC 4.0 personal-only; no publication of this bundle."
+      "public_builder_asset_url": "https://github.com/funggier/Model-TTS-Python-WayuPaxaEdgeNC/releases/download/v1.0.0/Model-TTS-Python-WayuPaxaEdgeNC-v1.0.0-source-builder.zip",
+      "public_asset_sha256": null,
+      "publication_status": "builder-published",
+      "publication_review": "CC BY-NC 4.0 and acceptable-use terms; personal-only, requires lawful original or exact separately obtained inputs; no weights or wheels redistributed. Ready local archive retained.",
+      "inference_tested": true,
+      "qualification": "Nori v0.47.30 actual install, Thai CPU synthesis 24 kHz, 2.4 s, uninstall. Commit 09019cf182d252cb2192cea0df17440bf58c22a4; CI 53143970342 PASS.",
+      "compatibility": "Nori v0.47.30 or newer."
     }
   ]
 }
