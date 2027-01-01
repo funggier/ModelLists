@@ -1,0 +1,24 @@
+{
+  "catalog_public_url": "https://github.com/funggier/ModelLists",
+  "models": {
+    "Model-STT-ONNX-PaxaPoopeyASR": {
+      "repository_url": "https://github.com/funggier/Model-STT-ONNX-PaxaPoopeyASR",
+      "status": "source-published",
+      "release_url": null,
+      "asset_url": null,
+      "review_note": "Data-only package rights reviewed against exact CC BY-SA 4.0 model license/NOTICE and upstream permitted sharing. No bundled executable/runtime or unlicensed worker. Publication source verified; asset not yet published."
+    }
+  },
+  "hold_by_family": {
+    "Whisper": "Bundle has unresolved native FFmpeg/PyAV corresponding-source/third-party notice and wheel license obligations; extracted worker source rights are not independently licensed for release.",
+    "MakHam": "Model declares Apache-2.0; training/voice attribution plus native dependency and wheel/source obligations still require review.",
+    "FastThai": "Model code declares Apache-2.0; exact Som voice/model/training rights and native/GPL obligations unresolved.",
+    "Melo": "Model card MIT; bundled native sherpa/ONNX Runtime provenance and missing wheel notices plus model/voice review pending.",
+    "Supertonic": "OpenRAIL-M use restrictions; bundled native runtime obligations and release clearance pending.",
+    "Kokoro": "Original rights hold, voice/model rights unresolved and GPL/LGPL/eSpeak-NG source obligations must be verified.",
+    "Wayu": "CC BY-NC 4.0 personal-only; no publication of this bundle.",
+    "VISAI": "Adapter pending; input assets verified, original CC BY-SA attribution/sharealike requirements; no installable model package.",
+    "Pathumma": "Adapter pending; input assets verified, CC BY 4.0 declaration; verify base model obligations before redistribution.",
+    "Typhoon": "Adapter pending; input assets verified, CC BY 4.0 declaration plus OpenTyphoon terms/privacy and NVIDIA base obligations; not true streaming."
+  }
+}

@@ -2,11 +2,11 @@
   "schema_version": 1,
   "catalog": "ModelLists",
   "publication": {
-    "status": "local-only",
-    "catalog_public_url": null,
-    "nori_release_link": null
+    "status": "public-catalog",
+    "catalog_public_url": "https://github.com/funggier/ModelLists",
+    "nori_release_link": "https://github.com/funggier/ModelLists"
   },
-  "description": "ModelLists local catalog; model archives and licensing remain independent.",
+  "description": "Independent model catalog; public links only for verified published repositories/assets. Local archive paths and SHA values are evidence, not public download links.",
   "models": [
     {
       "repository": "Model-STT-ONNX-PathummaFastConformerRNNTINT8",
@@ -44,13 +44,17 @@
       "installable": false,
       "expected_input_size_bytes": 198723550,
       "archive": null,
-      "metadata_path": "../Model-STT-ONNX-PathummaFastConformerRNNTINT8/candidate.json"
+      "metadata_path": "../Model-STT-ONNX-PathummaFastConformerRNNTINT8/candidate.json",
+      "public_release_url": null,
+      "public_asset_url": null,
+      "publication_status": "not-published",
+      "publication_review": "Adapter pending; input assets verified, CC BY 4.0 declaration; verify base model obligations before redistribution."
     },
     {
       "repository": "Model-STT-ONNX-PaxaPoopeyASR",
       "repository_path": "../Model-STT-ONNX-PaxaPoopeyASR",
-      "public_repository_url": null,
-      "repository_revision": "5fc89af95f691b392a3c4d0b481242a59a59baf2",
+      "public_repository_url": "https://github.com/funggier/Model-STT-ONNX-PaxaPoopeyASR",
+      "repository_revision": "4ddde9230ac24fc4f99544b9eb560d2ef18e31a7",
       "kind": "stt",
       "provider": "LocalONNX",
       "runtime": {
@@ -88,7 +92,11 @@
         "format_version": 1,
         "payload_files": 5
       },
-      "metadata_path": "../Model-STT-ONNX-PaxaPoopeyASR/release.json"
+      "metadata_path": "../Model-STT-ONNX-PaxaPoopeyASR/release.json",
+      "public_release_url": null,
+      "public_asset_url": null,
+      "publication_status": "source-published",
+      "publication_review": "Data-only package rights reviewed against exact CC BY-SA 4.0 model license/NOTICE and upstream permitted sharing. No bundled executable/runtime or unlicensed worker. Publication source verified; asset not yet published."
     },
     {
       "repository": "Model-STT-ONNX-TyphoonASRRealtimeINT8",
@@ -126,7 +134,11 @@
       "installable": false,
       "expected_input_size_bytes": 137827644,
       "archive": null,
-      "metadata_path": "../Model-STT-ONNX-TyphoonASRRealtimeINT8/candidate.json"
+      "metadata_path": "../Model-STT-ONNX-TyphoonASRRealtimeINT8/candidate.json",
+      "public_release_url": null,
+      "public_asset_url": null,
+      "publication_status": "not-published",
+      "publication_review": "Adapter pending; input assets verified, CC BY 4.0 declaration plus OpenTyphoon terms/privacy and NVIDIA base obligations; not true streaming."
     },
     {
       "repository": "Model-STT-ONNX-VISAIOpenSpeechFlashINT8",
@@ -166,7 +178,11 @@
       "installable": false,
       "expected_input_size_bytes": 427601098,
       "archive": null,
-      "metadata_path": "../Model-STT-ONNX-VISAIOpenSpeechFlashINT8/candidate.json"
+      "metadata_path": "../Model-STT-ONNX-VISAIOpenSpeechFlashINT8/candidate.json",
+      "public_release_url": null,
+      "public_asset_url": null,
+      "publication_status": "not-published",
+      "publication_review": "Adapter pending; input assets verified, original CC BY-SA attribution/sharealike requirements; no installable model package."
     },
     {
       "repository": "Model-STT-Python-WhisperBase",
@@ -306,7 +322,11 @@
         "format_version": 4,
         "payload_files": 32
       },
-      "metadata_path": "../Model-STT-Python-WhisperBase/release.json"
+      "metadata_path": "../Model-STT-Python-WhisperBase/release.json",
+      "public_release_url": null,
+      "public_asset_url": null,
+      "publication_status": "not-published",
+      "publication_review": "Bundle has unresolved native FFmpeg/PyAV corresponding-source/third-party notice and wheel license obligations; extracted worker source rights are not independently licensed for release."
     },
     {
       "repository": "Model-STT-Python-WhisperLargeV3Turbo",
@@ -447,7 +467,11 @@
         "format_version": 4,
         "payload_files": 33
       },
-      "metadata_path": "../Model-STT-Python-WhisperLargeV3Turbo/release.json"
+      "metadata_path": "../Model-STT-Python-WhisperLargeV3Turbo/release.json",
+      "public_release_url": null,
+      "public_asset_url": null,
+      "publication_status": "not-published",
+      "publication_review": "Bundle has unresolved native FFmpeg/PyAV corresponding-source/third-party notice and wheel license obligations; extracted worker source rights are not independently licensed for release."
     },
     {
       "repository": "Model-STT-Python-WhisperMedium",
@@ -587,7 +611,11 @@
         "format_version": 4,
         "payload_files": 32
       },
-      "metadata_path": "../Model-STT-Python-WhisperMedium/release.json"
+      "metadata_path": "../Model-STT-Python-WhisperMedium/release.json",
+      "public_release_url": null,
+      "public_asset_url": null,
+      "publication_status": "not-published",
+      "publication_review": "Bundle has unresolved native FFmpeg/PyAV corresponding-source/third-party notice and wheel license obligations; extracted worker source rights are not independently licensed for release."
     },
     {
       "repository": "Model-STT-Python-WhisperSmall",
@@ -727,7 +755,11 @@
         "format_version": 4,
         "payload_files": 32
       },
-      "metadata_path": "../Model-STT-Python-WhisperSmall/release.json"
+      "metadata_path": "../Model-STT-Python-WhisperSmall/release.json",
+      "public_release_url": null,
+      "public_asset_url": null,
+      "publication_status": "not-published",
+      "publication_review": "Bundle has unresolved native FFmpeg/PyAV corresponding-source/third-party notice and wheel license obligations; extracted worker source rights are not independently licensed for release."
     },
     {
       "repository": "Model-STT-Python-WhisperTiny",
@@ -867,7 +899,11 @@
         "format_version": 4,
         "payload_files": 32
       },
-      "metadata_path": "../Model-STT-Python-WhisperTiny/release.json"
+      "metadata_path": "../Model-STT-Python-WhisperTiny/release.json",
+      "public_release_url": null,
+      "public_asset_url": null,
+      "publication_status": "not-published",
+      "publication_review": "Bundle has unresolved native FFmpeg/PyAV corresponding-source/third-party notice and wheel license obligations; extracted worker source rights are not independently licensed for release."
     },
     {
       "repository": "Model-TTS-Python-FastThaiG2PThaiSom",
@@ -910,7 +946,11 @@
         "format_version": 4,
         "payload_files": 76
       },
-      "metadata_path": "../Model-TTS-Python-FastThaiG2PThaiSom/release.json"
+      "metadata_path": "../Model-TTS-Python-FastThaiG2PThaiSom/release.json",
+      "public_release_url": null,
+      "public_asset_url": null,
+      "publication_status": "not-published",
+      "publication_review": "Model code declares Apache-2.0; exact Som voice/model/training rights and native/GPL obligations unresolved."
     },
     {
       "repository": "Model-TTS-Python-KokoroMultilingualINT8",
@@ -958,7 +998,11 @@
         "format_version": 4,
         "payload_files": 91
       },
-      "metadata_path": "../Model-TTS-Python-KokoroMultilingualINT8/release.json"
+      "metadata_path": "../Model-TTS-Python-KokoroMultilingualINT8/release.json",
+      "public_release_url": null,
+      "public_asset_url": null,
+      "publication_status": "not-published",
+      "publication_review": "Original rights hold, voice/model rights unresolved and GPL/LGPL/eSpeak-NG source obligations must be verified."
     },
     {
       "repository": "Model-TTS-Python-MakHamParadee",
@@ -1001,7 +1045,11 @@
         "format_version": 4,
         "payload_files": 74
       },
-      "metadata_path": "../Model-TTS-Python-MakHamParadee/release.json"
+      "metadata_path": "../Model-TTS-Python-MakHamParadee/release.json",
+      "public_release_url": null,
+      "public_asset_url": null,
+      "publication_status": "not-published",
+      "publication_review": "Model declares Apache-2.0; training/voice attribution plus native dependency and wheel/source obligations still require review."
     },
     {
       "repository": "Model-TTS-Python-MeloChineseONNX",
@@ -1043,7 +1091,11 @@
         "format_version": 4,
         "payload_files": 21
       },
-      "metadata_path": "../Model-TTS-Python-MeloChineseONNX/release.json"
+      "metadata_path": "../Model-TTS-Python-MeloChineseONNX/release.json",
+      "public_release_url": null,
+      "public_asset_url": null,
+      "publication_status": "not-published",
+      "publication_review": "Model card MIT; bundled native sherpa/ONNX Runtime provenance and missing wheel notices plus model/voice review pending."
     },
     {
       "repository": "Model-TTS-Python-Supertonic3MultilingualINT8",
@@ -1115,7 +1167,11 @@
         "format_version": 4,
         "payload_files": 26
       },
-      "metadata_path": "../Model-TTS-Python-Supertonic3MultilingualINT8/release.json"
+      "metadata_path": "../Model-TTS-Python-Supertonic3MultilingualINT8/release.json",
+      "public_release_url": null,
+      "public_asset_url": null,
+      "publication_status": "not-published",
+      "publication_review": "OpenRAIL-M use restrictions; bundled native runtime obligations and release clearance pending."
     },
     {
       "repository": "Model-TTS-Python-WayuPaxaEdgeNC",
@@ -1158,7 +1214,11 @@
         "format_version": 4,
         "payload_files": 281
       },
-      "metadata_path": "../Model-TTS-Python-WayuPaxaEdgeNC/release.json"
+      "metadata_path": "../Model-TTS-Python-WayuPaxaEdgeNC/release.json",
+      "public_release_url": null,
+      "public_asset_url": null,
+      "publication_status": "not-published",
+      "publication_review": "CC BY-NC 4.0 personal-only; no publication of this bundle."
     }
   ]
 }
