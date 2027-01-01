@@ -9,6 +9,44 @@
   "description": "ModelLists local catalog; model archives and licensing remain independent.",
   "models": [
     {
+      "repository": "Model-STT-ONNX-PathummaFastConformerRNNTINT8",
+      "repository_path": "../Model-STT-ONNX-PathummaFastConformerRNNTINT8",
+      "public_repository_url": null,
+      "repository_revision": "d880d23d1281609eeb4fb35420f926a06de3ff1a",
+      "kind": "stt",
+      "provider": "LocalONNX",
+      "runtime": {
+        "proposed_adapter": "pathumma-offline-rnnt-int8-proposed",
+        "mode": "offline greedy RNN-T; not true streaming",
+        "note": "ONNX Runtime, numpy-equivalent log-mel frontend and filterbank, encoder INT8 and FP32 decoder_joint, SentencePiece tokenizer. Reference stt.py/export.py belong to converter, not executable in Nori data package; no runtime compatibility claim."
+      },
+      "package": {
+        "id": "pathumma-fastconformer-rnnt-int8",
+        "kind": "stt",
+        "version": "0.1.0-candidate",
+        "title": "Pathumma FastConformer RNNT Large INT8",
+        "languages": [
+          "th"
+        ]
+      },
+      "upstream": "https://huggingface.co/chanasia/Pathumma-stt-th-fastconformer-rnnt-large-int8/tree/6efbcc3d355a3e1b5170ddcce8843382d51a2ca2",
+      "rights": {
+        "spdx": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "NECTEC / Pathumma STT FastConformer RNNT Large (Wayupuk Sommuang, Siwakorn Kaewwichai, Sakson Bunta, Pattara Tipaksorn); chanasia conversion to INT8 ONNX.",
+        "source": "https://huggingface.co/chanasia/Pathumma-stt-th-fastconformer-rnnt-large-int8/tree/6efbcc3d355a3e1b5170ddcce8843382d51a2ca2",
+        "review_status": "review_required",
+        "usage": "review-required"
+      },
+      "review_note": "Original model card Thai/English; selected conversion card only declares Thai. No code-switching/English capability verified. Review NECTEC model rights and original NVIDIA model obligations.",
+      "status": "adapter-pending",
+      "artifact_status": "metadata-only",
+      "installable": false,
+      "expected_input_size_bytes": 198723550,
+      "archive": null,
+      "metadata_path": "../Model-STT-ONNX-PathummaFastConformerRNNTINT8/candidate.json"
+    },
+    {
       "repository": "Model-STT-ONNX-PaxaPoopeyASR",
       "repository_path": "../Model-STT-ONNX-PaxaPoopeyASR",
       "public_repository_url": null,
@@ -51,6 +89,84 @@
         "payload_files": 5
       },
       "metadata_path": "../Model-STT-ONNX-PaxaPoopeyASR/release.json"
+    },
+    {
+      "repository": "Model-STT-ONNX-TyphoonASRRealtimeINT8",
+      "repository_path": "../Model-STT-ONNX-TyphoonASRRealtimeINT8",
+      "public_repository_url": null,
+      "repository_revision": "41063f6d6ba21a63d8f65199c99402df77fdf0b3",
+      "kind": "stt",
+      "provider": "LocalONNX",
+      "runtime": {
+        "proposed_adapter": "sherpa-onnx-nemo-transducer-offline-proposed",
+        "mode": "offline transducer; utterance-level fast transcription, not genuine streaming",
+        "note": "sherpa-onnx OfflineRecognizer.from_transducer, nemo_transducer, encoder/decoder/joiner/tokens, 16kHz mono. Excludes optional silero VAD asset because it needs separate licensing review. For genuine continuous voice use a separate online adapter (Typhoon Streaming Nemotron 0.6B INT8 560ms, OpenMDW-1.1 NVIDIA restrictions, ~685 MB) or Paxa dedicated streaming graph after authorized download."
+      },
+      "package": {
+        "id": "typhoon-asr-realtime-int8-offline",
+        "kind": "stt",
+        "version": "0.1.0-candidate",
+        "title": "Typhoon ASR Real-Time 115M INT8 (offline conversion)",
+        "languages": [
+          "th"
+        ]
+      },
+      "upstream": "https://huggingface.co/juti-ai/typhoon-asr-realtime-onnx/tree/787f2fc8dc9b1842f0e1d13f4d8ba38c8a220733",
+      "rights": {
+        "spdx": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "Typhoon ASR Real-Time by SCB 10X (Typhoon); Juti int8 ONNX conversion of official .nemo release; original model unchanged except conversion/quantization. Cite arXiv:2601.13044.",
+        "source": "https://huggingface.co/juti-ai/typhoon-asr-realtime-onnx/tree/787f2fc8dc9b1842f0e1d13f4d8ba38c8a220733",
+        "review_status": "review_required",
+        "usage": "review-required"
+      },
+      "review_note": "Official model card additionally requires OpenTyphoon Terms https://opentyphoon.ai/tac and acknowledges Privacy Notice https://opentyphoon.ai/privacy. Assess these conditions and NVIDIA base model rights before use/redistribution.",
+      "status": "adapter-pending",
+      "artifact_status": "metadata-only",
+      "installable": false,
+      "expected_input_size_bytes": 137827644,
+      "archive": null,
+      "metadata_path": "../Model-STT-ONNX-TyphoonASRRealtimeINT8/candidate.json"
+    },
+    {
+      "repository": "Model-STT-ONNX-VISAIOpenSpeechFlashINT8",
+      "repository_path": "../Model-STT-ONNX-VISAIOpenSpeechFlashINT8",
+      "public_repository_url": null,
+      "repository_revision": "8417259f5c9602589660a242ef0350ba62172313",
+      "kind": "stt",
+      "provider": "LocalONNX",
+      "runtime": {
+        "proposed_adapter": "visai-offline-ctc-attention-proposed",
+        "mode": "offline-ctc/attention; Flash greedy CTC, Normal decoder. Not streaming.",
+        "note": "ONNX Runtime CPU graph interface, 80-bin log-mel 25ms window/10ms hop, normalization, SentencePiece unigram, CTC output and optional separate cross-KV/decoder loop; exact original spec and mel stats. Original source revision has no config.json; no mix with newer revisions. Core adapter API/fixture pending."
+      },
+      "package": {
+        "id": "visai-openspeech-flash-int8",
+        "kind": "stt",
+        "version": "0.1.0-candidate",
+        "title": "VISAI OpenSpeech Offline Flash / Normal INT8",
+        "languages": [
+          "th",
+          "en",
+          "zh"
+        ]
+      },
+      "upstream": "https://huggingface.co/ohmeet-com/visai-openspeech-offline-flash-onnx-int8/tree/fbadff1b28029baf4715a5f79da3aef180d83647",
+      "rights": {
+        "spdx": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "VISAI OpenSpeech by VISAI AI; dynamic INT8 conversion by ohmeet-com, no retraining. Source graph formats unchanged except quantization described by converter.",
+        "source": "https://huggingface.co/ohmeet-com/visai-openspeech-offline-flash-onnx-int8/tree/fbadff1b28029baf4715a5f79da3aef180d83647",
+        "review_status": "review_required",
+        "usage": "review-required"
+      },
+      "review_note": "ShareAlike and attribution obligations apply; original model is research preview. Do not assume deployment rights beyond actual terms.",
+      "status": "adapter-pending",
+      "artifact_status": "metadata-only",
+      "installable": false,
+      "expected_input_size_bytes": 427601098,
+      "archive": null,
+      "metadata_path": "../Model-STT-ONNX-VISAIOpenSpeechFlashINT8/candidate.json"
     },
     {
       "repository": "Model-STT-Python-WhisperBase",

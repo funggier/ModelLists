@@ -10,6 +10,8 @@
 สถานะ prepared-local หมายถึงมีแพ็กเกจในเครื่องและตรวจสอบ SHA-256 แล้ว ไม่ได้รับรองการทำงานจริงหรือสิทธิ์เชิงพาณิชย์
 สถานะ gated-no-weights หมายถึงยังไม่มีไฟล์น้ำหนักและผู้ใช้ต้องได้รับอนุญาตจากต้นทางก่อน; prepared-local-gated หมายถึงผู้ใช้ได้รับอนุญาตและมีแพ็กเกจที่ตรวจสอบแล้วในเครื่องเท่านั้น ไม่ได้อนุญาตให้เผยแพร่ไฟล์
 
+สถานะ adapter-pending หมายถึงมีข้อมูลต้นทางและแผน adapter แต่ยังติดตั้งหรือใช้งานใน Nori ไม่ได้ ไม่ใช่แพ็กเกจที่ผ่านการทดสอบ
+
 ไฟล์ [models.json](models.json) เก็บภาษา รายละเอียดสิทธิ์ ลิงก์ต้นทาง เวอร์ชัน ขนาด และ SHA-256 แบบเต็ม พร้อม commit ของ repo ที่ตรวจสอบไว้
 
 ## LocalPython
@@ -41,7 +43,10 @@
 
 | Model | Version | Languages | License / Usage | Status | Archive size |
 | --- | --- | --- | --- | --- | --- |
+| [Model-STT-ONNX-PathummaFastConformerRNNTINT8](../Model-STT-ONNX-PathummaFastConformerRNNTINT8/README.md) ([upstream](https://huggingface.co/chanasia/Pathumma-stt-th-fastconformer-rnnt-large-int8/tree/6efbcc3d355a3e1b5170ddcce8843382d51a2ca2)) | 0.1.0-candidate | th | CC-BY-4.0 / review-required | adapter-pending | — (198.7 MB inputs) |
 | [Model-STT-ONNX-PaxaPoopeyASR](../Model-STT-ONNX-PaxaPoopeyASR/README.md) ([upstream](https://huggingface.co/paxalabs/paxa-poopeyasr-50m/tree/8663a4bceb31ca0c7993a786dd1ea7fbb418c220)) | 1.0.0 | th, en | CC-BY-SA-4.0 / review-required | prepared-local-gated | 51.4 MB |
+| [Model-STT-ONNX-TyphoonASRRealtimeINT8](../Model-STT-ONNX-TyphoonASRRealtimeINT8/README.md) ([upstream](https://huggingface.co/juti-ai/typhoon-asr-realtime-onnx/tree/787f2fc8dc9b1842f0e1d13f4d8ba38c8a220733)) | 0.1.0-candidate | th | CC-BY-4.0 / review-required | adapter-pending | — (137.8 MB inputs) |
+| [Model-STT-ONNX-VISAIOpenSpeechFlashINT8](../Model-STT-ONNX-VISAIOpenSpeechFlashINT8/README.md) ([upstream](https://huggingface.co/ohmeet-com/visai-openspeech-offline-flash-onnx-int8/tree/fbadff1b28029baf4715a5f79da3aef180d83647)) | 0.1.0-candidate | th, en, zh | CC-BY-SA-4.0 / review-required | adapter-pending | — (427.6 MB inputs) |
 
 ### TTS
 

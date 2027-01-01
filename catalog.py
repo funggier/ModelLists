@@ -22,7 +22,18 @@ def catalog(verify_hash=False):
         runtime=name.split("-")[2]
         repo_path="../"+name
         entry={"repository":name,"repository_path":repo_path,"public_repository_url":None,"repository_revision":git(r,"rev-parse","HEAD"),"kind":kind}
-        if runtime=="Python":
+        candidate=r/"candidate.json"
+        if candidate.is_file():
+            c=read(candidate)
+            assert c["provider"]=="LocalONNX" and c["package"]["kind"]==kind
+            assert c["status"]=="adapter-pending" and c["installable"] is False and c["inference_tested"] is False
+            assert c["expected_input_size_bytes"]==sum(a["size_bytes"] for a in c["assets"])
+            for s in c["sources"]:
+                b=(r/s["card_path"]).read_bytes()
+                assert hashlib.sha256(b).hexdigest()==s["card_sha256"]
+                assert hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest()==s["card_git_blob_oid"]
+            entry.update({"provider":"LocalONNX","runtime":{"proposed_adapter":c["proposed_adapter"],"mode":c["mode"],"note":c["runtime_note"]},"package":c["package"],"upstream":c["sources"][0]["url"],"rights":c["rights"],"review_note":c["review_note"],"status":c["status"],"artifact_status":c["artifact_status"],"installable":False,"expected_input_size_bytes":c["expected_input_size_bytes"],"archive":None,"metadata_path":repo_path+"/candidate.json"})
+        elif runtime=="Python":
             rel=read(r/"release.json"); m=read(r/"manifest.json")
             assert rel["provider"]=="LocalPython" and m["package"]["id"]==rel["package_id"] and m["package"]["version"]==rel["version"] and m["package"]["kind"]==kind
             assert m["rights"]==rel["rights"]
@@ -66,7 +77,7 @@ def catalog(verify_hash=False):
     assert len({e["package"]["id"] for e in result})==len(result),"Duplicate package ID"
     return {"schema_version":1,"catalog":"ModelLists","publication":{"status":"local-only","catalog_public_url":None,"nori_release_link":None},"description":"ModelLists local catalog; model archives and licensing remain independent.","models":result}
 def md(c):
-    lines=["# ModelLists","", "แค็ตตาล็อกโมเดลแยกตาม Runtime และงาน / Independent model catalog by runtime and task.","","- **LocalPython (.lpmodel):** ผ่าน Python worker; แม้น้ำหนักภายในจะเป็น ONNX ก็ยังนับเป็น LocalPython","- **LocalONNX (.onnxmodel):** ใช้ ONNX adapter โดยตรง ไม่ใช่ Python worker","- **STT:** แปลงเสียงเป็นข้อความ / Speech-to-text","- **TTS:** อ่านข้อความเป็นเสียง / Text-to-speech","","สถานะ prepared-local หมายถึงมีแพ็กเกจในเครื่องและตรวจสอบ SHA-256 แล้ว ไม่ได้รับรองการทำงานจริงหรือสิทธิ์เชิงพาณิชย์","สถานะ gated-no-weights หมายถึงยังไม่มีไฟล์น้ำหนักและผู้ใช้ต้องได้รับอนุญาตจากต้นทางก่อน; prepared-local-gated หมายถึงผู้ใช้ได้รับอนุญาตและมีแพ็กเกจที่ตรวจสอบแล้วในเครื่องเท่านั้น ไม่ได้อนุญาตให้เผยแพร่ไฟล์","","ไฟล์ [models.json](models.json) เก็บภาษา รายละเอียดสิทธิ์ ลิงก์ต้นทาง เวอร์ชัน ขนาด และ SHA-256 แบบเต็ม พร้อม commit ของ repo ที่ตรวจสอบไว้","","## LocalPython"]
+    lines=["# ModelLists","", "แค็ตตาล็อกโมเดลแยกตาม Runtime และงาน / Independent model catalog by runtime and task.","","- **LocalPython (.lpmodel):** ผ่าน Python worker; แม้น้ำหนักภายในจะเป็น ONNX ก็ยังนับเป็น LocalPython","- **LocalONNX (.onnxmodel):** ใช้ ONNX adapter โดยตรง ไม่ใช่ Python worker","- **STT:** แปลงเสียงเป็นข้อความ / Speech-to-text","- **TTS:** อ่านข้อความเป็นเสียง / Text-to-speech","","สถานะ prepared-local หมายถึงมีแพ็กเกจในเครื่องและตรวจสอบ SHA-256 แล้ว ไม่ได้รับรองการทำงานจริงหรือสิทธิ์เชิงพาณิชย์","สถานะ gated-no-weights หมายถึงยังไม่มีไฟล์น้ำหนักและผู้ใช้ต้องได้รับอนุญาตจากต้นทางก่อน; prepared-local-gated หมายถึงผู้ใช้ได้รับอนุญาตและมีแพ็กเกจที่ตรวจสอบแล้วในเครื่องเท่านั้น ไม่ได้อนุญาตให้เผยแพร่ไฟล์","","สถานะ adapter-pending หมายถึงมีข้อมูลต้นทางและแผน adapter แต่ยังติดตั้งหรือใช้งานใน Nori ไม่ได้ ไม่ใช่แพ็กเกจที่ผ่านการทดสอบ","", "ไฟล์ [models.json](models.json) เก็บภาษา รายละเอียดสิทธิ์ ลิงก์ต้นทาง เวอร์ชัน ขนาด และ SHA-256 แบบเต็ม พร้อม commit ของ repo ที่ตรวจสอบไว้","","## LocalPython"]
     for provider in ("LocalPython","LocalONNX"):
         if provider=="LocalONNX":lines+=["","## LocalONNX"]
         for kind in ("stt","tts"):
@@ -76,7 +87,7 @@ def md(c):
             for e in matches:
                 p=e["package"]; a=e["archive"]; rights=e["rights"]; langs=p["languages"]
                 l=", ".join(langs) if len(langs)<8 else f"{len(langs)} languages" + (" incl. Thai" if "th" in langs else "")
-                size=f'{a["size_bytes"]/1_000_000:,.1f} MB' if a else "—"
+                size=f'{a["size_bytes"]/1_000_000:,.1f} MB' if a else (f'— ({e["expected_input_size_bytes"]/1_000_000:,.1f} MB inputs)' if "expected_input_size_bytes" in e else "—")
                 lines.append(f'| [{e["repository"]}]({e["repository_path"]}/README.md) ([upstream]({e["upstream"]})) | {p["version"]} | {l} | {rights["spdx"]} / {rights["usage"]} | {e["status"]} | {size} |')
     lines += ["","## Licensing and contribution","", "ใบอนุญาตนี้เป็นข้อมูลที่รายงานใน manifest ของโมเดลแต่ละตัว ไม่ใช่การรับรองสิทธิ์ทุกส่วนของแพ็กเกจ: อ่าน LICENSE/NOTICE และแหล่งข้อมูลของ repo นั้นก่อนใช้หรือเผยแพร่","Wayu Paxa Edge: noncommercial only (CC BY-NC 4.0); Supertonic: use-based restrictions (OpenRAIL-M); Kokoro: model Apache-2.0, bundled GPL notices and review hold. Paxa ASR: gated, authorized local package only and review-required. No gated weights are included in the catalog repository.","","## Nori release link","","ModelLists is the single central model-catalog entry point for future Nori release notes. Once this catalog is published with an authorized public repository URL, link that one verified URL from Nori releases rather than listing every model URL there. Current state: local-only; no public repository URL is confirmed. The catalog will retain individual model links here.","","No model weights are stored in ModelLists, no automatic downloads, no public model publication. To add a model, prepare a sibling model repository with pinned metadata and its own license evidence, then regenerate the catalog. Local sibling links work in the workspace when repositories are present; they are not public URLs.","","## Refresh / verify","","Run from this directory with Python 3.11+:","","    python catalog.py --write","    python catalog.py --check --hash","","--write regenerates the README and JSON from sibling repo metadata; --check compares the exact catalog to that metadata and current repo commits; --hash additionally streams every available archive to compare its SHA-256. This does not run inference.",""]
     return "\n".join(lines)
