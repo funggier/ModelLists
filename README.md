@@ -8,7 +8,7 @@
 - **TTS:** อ่านข้อความเป็นเสียง / Text-to-speech
 
 สถานะ prepared-local หมายถึงมีแพ็กเกจในเครื่องและตรวจสอบ SHA-256 แล้ว ไม่ได้รับรองการทำงานจริงหรือสิทธิ์เชิงพาณิชย์
-สถานะ gated-no-weights หมายถึงยังไม่มีไฟล์น้ำหนักและผู้ใช้ต้องได้รับอนุญาตจากต้นทางก่อน
+สถานะ gated-no-weights หมายถึงยังไม่มีไฟล์น้ำหนักและผู้ใช้ต้องได้รับอนุญาตจากต้นทางก่อน; prepared-local-gated หมายถึงผู้ใช้ได้รับอนุญาตและมีแพ็กเกจที่ตรวจสอบแล้วในเครื่องเท่านั้น ไม่ได้อนุญาตให้เผยแพร่ไฟล์
 
 ไฟล์ [models.json](models.json) เก็บภาษา รายละเอียดสิทธิ์ ลิงก์ต้นทาง เวอร์ชัน ขนาด และ SHA-256 แบบเต็ม พร้อม commit ของ repo ที่ตรวจสอบไว้
 
@@ -41,7 +41,7 @@
 
 | Model | Version | Languages | License / Usage | Status | Archive size |
 | --- | --- | --- | --- | --- | --- |
-| [Model-STT-ONNX-PaxaPoopeyASR](../Model-STT-ONNX-PaxaPoopeyASR/README.md) ([upstream](https://huggingface.co/paxalabs/paxa-poopeyasr-50m)) | 1.0.0 | th, en | CC-BY-SA-4.0 / review-required | gated-no-weights | — |
+| [Model-STT-ONNX-PaxaPoopeyASR](../Model-STT-ONNX-PaxaPoopeyASR/README.md) ([upstream](https://huggingface.co/paxalabs/paxa-poopeyasr-50m/tree/8663a4bceb31ca0c7993a786dd1ea7fbb418c220)) | 1.0.0 | th, en | CC-BY-SA-4.0 / review-required | prepared-local-gated | 51.4 MB |
 
 ### TTS
 
@@ -52,7 +52,7 @@
 ## Licensing and contribution
 
 ใบอนุญาตนี้เป็นข้อมูลที่รายงานใน manifest ของโมเดลแต่ละตัว ไม่ใช่การรับรองสิทธิ์ทุกส่วนของแพ็กเกจ: อ่าน LICENSE/NOTICE และแหล่งข้อมูลของ repo นั้นก่อนใช้หรือเผยแพร่
-Wayu Paxa Edge: noncommercial only (CC BY-NC 4.0); Supertonic: use-based restrictions (OpenRAIL-M); Kokoro: model Apache-2.0, bundled GPL notices and review hold. Paxa ASR: gated and review-required, no weights included.
+Wayu Paxa Edge: noncommercial only (CC BY-NC 4.0); Supertonic: use-based restrictions (OpenRAIL-M); Kokoro: model Apache-2.0, bundled GPL notices and review hold. Paxa ASR: gated, authorized local package only and review-required. No gated weights are included in the catalog repository.
 
 ## Nori release link
 

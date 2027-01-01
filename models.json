@@ -12,7 +12,7 @@
       "repository": "Model-STT-ONNX-PaxaPoopeyASR",
       "repository_path": "../Model-STT-ONNX-PaxaPoopeyASR",
       "public_repository_url": null,
-      "repository_revision": "193142611033cd5e98ec4d441f18d1f9906e42d7",
+      "repository_revision": "5fc89af95f691b392a3c4d0b481242a59a59baf2",
       "kind": "stt",
       "provider": "LocalONNX",
       "runtime": {
@@ -30,20 +30,27 @@
           "en"
         ]
       },
-      "upstream": "https://huggingface.co/paxalabs/paxa-poopeyasr-50m",
+      "upstream": "https://huggingface.co/paxalabs/paxa-poopeyasr-50m/tree/8663a4bceb31ca0c7993a786dd1ea7fbb418c220",
       "adapter_reference": "https://github.com/paxalabs/paxa-poopeyasr",
       "rights": {
         "spdx": "CC-BY-SA-4.0",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/",
         "attribution": "Paxa Labs, Paxa PoopeyASR 50M; preserve all original model license and notices.",
-        "source": "https://huggingface.co/paxalabs/paxa-poopeyasr-50m",
+        "source": "https://huggingface.co/paxalabs/paxa-poopeyasr-50m/tree/8663a4bceb31ca0c7993a786dd1ea7fbb418c220",
         "review_status": "review_required",
         "usage": "review-required"
       },
-      "review_note": "Gated model; authorized user import only. No packaged weights and no inference validation.",
-      "status": "gated-no-weights",
-      "archive": null,
-      "metadata_path": "../Model-STT-ONNX-PaxaPoopeyASR/package.py"
+      "review_note": "User-authorized gated import; original CC BY-SA 4.0 model and Apache-2.0 inference-code license/NOTICE preserved, no public redistribution. All five payloads match official pinned source; inference has not been tested.",
+      "status": "prepared-local-gated",
+      "archive": {
+        "path": "../Model-STT-ONNX-PaxaPoopeyASR/dist/Model-STT-ONNX-PaxaPoopeyASR-v1.0.0.onnxmodel",
+        "sha256": "f5d5ab63f2235eff24c15140737b82407e48b509e3c0be1499b8669796f5fba8",
+        "size_bytes": 51396533,
+        "format": "nori.model-package",
+        "format_version": 1,
+        "payload_files": 5
+      },
+      "metadata_path": "../Model-STT-ONNX-PaxaPoopeyASR/release.json"
     },
     {
       "repository": "Model-STT-Python-WhisperBase",
